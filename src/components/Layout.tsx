@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { Link, NavLink, Outlet } from "react-router-dom"
+import { company } from "../data/company"
 import { Logo } from "./Logo"
 
 const nav = [
@@ -118,36 +119,63 @@ export function Layout() {
               </li>
               <li>
                 <Link to="/contact" className="hover:text-white">
-                  Contact
+                  Contact Us
                 </Link>
               </li>
             </ul>
           </div>
           <div>
-            <p className="text-xs font-semibold tracking-wider text-sky-200 uppercase">Sales</p>
+            <p className="text-xs font-semibold tracking-wider text-sky-200 uppercase">Legal</p>
             <ul className="mt-3 space-y-2 text-sm">
               <li>
-                <a className="hover:text-white" href="tel:+918122181169">
-                  +91-8122181169
-                </a>
+                <Link to="/terms" className="hover:text-white">
+                  Terms & Conditions
+                </Link>
               </li>
               <li>
-                <a className="hover:text-white" href="mailto:info@niyamstack.com">
-                  info@niyamstack.com
-                </a>
+                <Link to="/privacy" className="hover:text-white">
+                  Privacy Policy
+                </Link>
               </li>
               <li>
-                <a className="hover:text-white" href="https://www.niyamstack.com">
-                  www.niyamstack.com
-                </a>
+                <Link to="/shipping" className="hover:text-white">
+                  Shipping Policy
+                </Link>
+              </li>
+              <li>
+                <Link to="/refund" className="hover:text-white">
+                  Refund & Cancellation
+                </Link>
+              </li>
+              <li>
+                <Link to="/contact" className="hover:text-white">
+                  Contact Us
+                </Link>
               </li>
             </ul>
           </div>
         </div>
         <div className="border-t border-white/10">
-          <p className="mx-auto max-w-6xl px-4 py-5 text-center text-xs tracking-[0.18em] text-sky-200/80 uppercase sm:px-6">
-            One stack. Many products. Endless possibilities.
-          </p>
+          <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-5 text-xs text-slate-400 sm:px-6 md:flex-row md:items-center md:justify-between">
+            <div className="space-y-1">
+              <p>
+                {company.name} · {company.owner}
+              </p>
+              <p>{company.address}</p>
+              <p>
+                <a className="hover:text-white" href={company.phoneHref}>
+                  {company.phone}
+                </a>
+                {" · "}
+                <a className="hover:text-white" href={`mailto:${company.email}`}>
+                  {company.email}
+                </a>
+              </p>
+            </div>
+            <p className="tracking-[0.18em] text-sky-200/80 uppercase">
+              One stack. Many products. Endless possibilities.
+            </p>
+          </div>
         </div>
       </footer>
     </div>
