@@ -5,9 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:payments": "npm --prefix server run dev",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "payments": "npm --prefix server start"
   },
   "dependencies": {
     "react": "^19.2.8",

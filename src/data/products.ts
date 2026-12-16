@@ -4,6 +4,8 @@ export type ProductFeature = {
   description: string
 }
 
+export type ProductStatus = "live" | "coming_soon"
+
 export type Product = {
   slug: string
   name: string
@@ -11,6 +13,8 @@ export type Product = {
   buyer: string
   featureCount: number
   summary: string
+  status: ProductStatus
+  demoUrl?: string
   highlights: ProductFeature[]
 }
 
@@ -21,6 +25,8 @@ export const products: Product[] = [
     positioning: "Coaching & Placement Operating System",
     buyer: "Institute owner / Placement head",
     featureCount: 95,
+    status: "live",
+    demoUrl: "https://propel.testing.niyamstack.com/s/aarohan",
     summary:
       "Run coaching institutes from inquiry to enrollment, academics, fees, and campus placement on one operating system.",
     highlights: [
@@ -40,6 +46,7 @@ export const products: Product[] = [
     positioning: "Employee / HRMS Platform",
     buyer: "HR head / SMB owner",
     featureCount: 100,
+    status: "coming_soon",
     summary:
       "Hire, onboard, attend, pay, and offboard employees with India statutory payroll and self-service for staff and managers.",
     highlights: [
@@ -59,6 +66,7 @@ export const products: Product[] = [
     positioning: "Clinic / Healthcare Management",
     buyer: "Clinic owner / Admin doctor",
     featureCount: 80,
+    status: "coming_soon",
     summary:
       "Run OPD and IPD clinic operations from registration and EMR to pharmacy, lab, billing, and patient engagement.",
     highlights: [
@@ -78,6 +86,7 @@ export const products: Product[] = [
     positioning: "School ERP",
     buyer: "Principal / School admin",
     featureCount: 80,
+    status: "coming_soon",
     summary:
       "A school operating system for admissions, academics, exams, fees, and parent communication across classes and sections.",
     highlights: [
@@ -97,6 +106,7 @@ export const products: Product[] = [
     positioning: "Hotel / Property Management",
     buyer: "Hotel owner / GM",
     featureCount: 72,
+    status: "coming_soon",
     summary:
       "Property management for hotels, resorts, and PGs: reservations, front office, housekeeping, GST billing, and occupancy KPIs.",
     highlights: [
@@ -116,6 +126,7 @@ export const products: Product[] = [
     positioning: "Travel / Tour Management",
     buyer: "Travel agency owner / Ops head",
     featureCount: 69,
+    status: "coming_soon",
     summary:
       "Build packages, quote inquiries, confirm bookings, issue vouchers, and run trip operations for travel agencies.",
     highlights: [
@@ -135,6 +146,7 @@ export const products: Product[] = [
     positioning: "Vendor / Procurement Portal",
     buyer: "Procurement head / Finance",
     featureCount: 73,
+    status: "coming_soon",
     summary:
       "Onboard vendors, run RFQs, raise POs, receive goods, and 3-way match invoices with GST and TDS fields for India.",
     highlights: [

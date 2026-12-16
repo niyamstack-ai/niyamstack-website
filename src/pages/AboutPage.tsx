@@ -1,9 +1,16 @@
 import { Link } from "react-router-dom"
+import { PageMeta } from "../components/PageMeta"
+import { company } from "../data/company"
 import { products } from "../data/products"
 
 export function AboutPage() {
   return (
     <div>
+      <PageMeta
+        title={`About ${company.name} | Website Development & SaaS | ${company.city}`}
+        description={`${company.name} builds websites for businesses and industry SaaS products from ${company.city}, ${company.country}. Owned by ${company.owner}.`}
+      />
+
       <section className="bg-navy">
         <div className="mx-auto flex max-w-6xl flex-col items-center px-4 py-16 text-center sm:px-6 sm:py-20">
           <img
@@ -12,7 +19,7 @@ export function AboutPage() {
             className="h-20 w-auto max-w-full object-contain sm:h-28 md:h-32"
           />
           <p className="mt-8 max-w-2xl text-lg leading-8 text-slate-200">
-            We build and sell industry software on one shared SaaS platform.
+            We build websites for businesses — and industry software on one shared SaaS platform.
           </p>
         </div>
       </section>
@@ -21,7 +28,9 @@ export function AboutPage() {
         <div className="grid items-start gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="text-sm font-semibold tracking-wide text-brand uppercase">About</p>
-            <h1 className="mt-2 text-4xl font-extrabold tracking-tight text-navy">A product company</h1>
+            <h1 className="mt-2 text-4xl font-extrabold tracking-tight text-navy">
+              Software craft from {company.city}
+            </h1>
             <div className="mt-8 flex justify-center lg:justify-start">
               <img
                 src="/brand/mark-blue.png"
@@ -32,18 +41,18 @@ export function AboutPage() {
           </div>
           <div className="space-y-5 text-base leading-8 text-slate-600 lg:col-span-7">
             <p>
-              Niyamstack Technologies designs, builds, and sells commercial products for operators
-              who run institutes, companies, clinics, schools, hotels, travel agencies, and
-              procurement teams.
+              {company.name}, owned by {company.owner}, helps businesses get online with static and
+              dynamic websites — and builds commercial SaaS products for operators who run
+              institutes, companies, clinics, schools, hotels, travel agencies, and procurement
+              teams.
             </p>
             <p>
-              The seven products are not unrelated apps. They share tenancy, identity, files,
-              notifications, workflows, and operations. Each product then adds the modules its
-              market needs.
+              Our flagship product, Propel, is live for coaching and placement institutes. More
+              products share the same tenancy, identity, files, notifications, and workflows.
             </p>
             <p>
-              This website is the company and product home — for buyers and partners, not for
-              classroom programs.
+              Based in {company.city}, we work with clients across {company.country} and remotely
+              with teams abroad.
             </p>
           </div>
         </div>
@@ -51,16 +60,16 @@ export function AboutPage() {
         <div className="mt-16 grid gap-5 md:grid-cols-3">
           {[
             {
-              title: "One platform",
-              text: "Shared SaaS foundations so every product is secure, multi-tenant, and ready to operate.",
+              title: "Website development",
+              text: "Static sites, dynamic websites, and custom web apps for local and remote businesses.",
             },
             {
-              title: "Seven markets",
-              text: "Coaching, HR, healthcare, schools, hotels, travel, and vendor procurement.",
+              title: "Industry SaaS",
+              text: "Propel is live. More products for HR, healthcare, schools, hotels, travel, and procurement are on the roadmap.",
             },
             {
-              title: "How we sell",
-              text: "Basic, Pro, or Plus. One-time installation, then a recurring licence — cloud or remote VPS. No on-prem visits.",
+              title: "How we work",
+              text: "Clear scope, mobile-first delivery, and practical support after launch — from Pune to remote clients.",
             },
           ].map((item) => (
             <article key={item.title} className="rounded-2xl border border-line bg-mist p-6">
@@ -78,7 +87,12 @@ export function AboutPage() {
               to={`/products/${product.slug}`}
               className="rounded-2xl border border-line p-5 transition hover:border-brand/40 hover:shadow-md"
             >
-              <h3 className="font-bold text-navy">{product.name}</h3>
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-bold text-navy">{product.name}</h3>
+                <span className="text-xs font-semibold text-brand">
+                  {product.status === "live" ? "Live" : "Soon"}
+                </span>
+              </div>
               <p className="mt-1 text-sm text-brand">{product.positioning}</p>
               <p className="mt-2 text-sm leading-6 text-slate-600">{product.buyer}</p>
             </Link>
@@ -87,16 +101,22 @@ export function AboutPage() {
 
         <div className="mt-12 flex flex-wrap gap-3">
           <Link
-            to="/products"
+            to="/services"
             className="rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white hover:bg-brand-bright"
+          >
+            Website services
+          </Link>
+          <Link
+            to="/products"
+            className="rounded-full border border-line px-6 py-3 text-sm font-semibold text-navy hover:border-brand"
           >
             See products
           </Link>
           <Link
-            to="/pricing"
+            to="/contact"
             className="rounded-full border border-line px-6 py-3 text-sm font-semibold text-navy hover:border-brand"
           >
-            See pricing
+            Contact us
           </Link>
         </div>
       </section>

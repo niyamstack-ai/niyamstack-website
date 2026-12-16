@@ -4,9 +4,10 @@ import { company } from "../data/company"
 import { Logo } from "./Logo"
 
 const nav = [
+  { to: "/services", label: "Services" },
+  { to: "/work", label: "Work" },
   { to: "/products", label: "Products" },
   { to: "/pricing", label: "Pricing" },
-  { to: "/stack", label: "Platform" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ]
@@ -36,23 +37,25 @@ export function Layout() {
             <Logo className="h-14 w-[min(100%,280px)] sm:h-16 sm:w-[320px] md:h-[4.75rem] md:w-[360px]" />
           </Link>
 
-          <nav className="hidden items-center gap-1 md:flex">
+          <nav className="hidden items-center gap-1 lg:flex">
             {nav.map((item) => (
               <NavLink key={item.to} to={item.to} className={linkClass}>
                 {item.label}
               </NavLink>
             ))}
-            <Link
-              to="/contact"
+            <a
+              href={company.whatsappHref}
+              target="_blank"
+              rel="noreferrer"
               className="ml-2 rounded-full bg-brand-bright px-4 py-2 text-sm font-semibold text-white hover:bg-sky-500"
             >
-              Talk to us
-            </Link>
+              WhatsApp
+            </a>
           </nav>
 
           <button
             type="button"
-            className="rounded-lg p-2 text-white md:hidden"
+            className="rounded-lg p-2 text-white lg:hidden"
             aria-expanded={open}
             aria-label="Toggle menu"
             onClick={() => setOpen((value) => !value)}
@@ -64,7 +67,7 @@ export function Layout() {
         </div>
 
         {open ? (
-          <div className="border-t border-white/10 bg-navy px-4 py-4 md:hidden">
+          <div className="border-t border-white/10 bg-navy px-4 py-4 lg:hidden">
             <nav className="flex flex-col gap-1">
               {nav.map((item) => (
                 <NavLink
@@ -76,6 +79,15 @@ export function Layout() {
                   {item.label}
                 </NavLink>
               ))}
+              <a
+                href={company.whatsappHref}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-2 rounded-full bg-brand-bright px-4 py-2 text-center text-sm font-semibold text-white"
+                onClick={() => setOpen(false)}
+              >
+                WhatsApp
+              </a>
             </nav>
           </div>
         ) : null}
@@ -90,26 +102,31 @@ export function Layout() {
           <div className="md:col-span-2">
             <Logo className="h-16 w-[min(100%,320px)] sm:h-20 sm:w-[380px]" />
             <p className="mt-5 max-w-md text-sm leading-6 text-slate-400">
-              Niyamstack Technologies builds and sells industry software on one shared SaaS
-              platform. One stack. Many products.
+              {company.name} builds websites for businesses and industry SaaS from {company.city}.
+              Static and dynamic sites. Live products like Propel.
             </p>
           </div>
           <div>
             <p className="text-xs font-semibold tracking-wider text-sky-200 uppercase">Explore</p>
             <ul className="mt-3 space-y-2 text-sm">
               <li>
+                <Link to="/services" className="hover:text-white">
+                  Services
+                </Link>
+              </li>
+              <li>
+                <Link to="/work" className="hover:text-white">
+                  Work
+                </Link>
+              </li>
+              <li>
                 <Link to="/products" className="hover:text-white">
                   Products
                 </Link>
               </li>
               <li>
-                <Link to="/pricing" className="hover:text-white">
-                  Pricing
-                </Link>
-              </li>
-              <li>
-                <Link to="/stack" className="hover:text-white">
-                  Platform
+                <Link to="/products/propel" className="hover:text-white">
+                  Propel
                 </Link>
               </li>
               <li>
@@ -148,9 +165,14 @@ export function Layout() {
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="hover:text-white">
-                  Contact Us
-                </Link>
+                <a
+                  className="hover:text-white"
+                  href={company.whatsappHref}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  WhatsApp
+                </a>
               </li>
             </ul>
           </div>
@@ -173,7 +195,7 @@ export function Layout() {
               </p>
             </div>
             <p className="tracking-[0.18em] text-sky-200/80 uppercase">
-              One stack. Many products. Endless possibilities.
+              Websites. Software. Built in Pune.
             </p>
           </div>
         </div>

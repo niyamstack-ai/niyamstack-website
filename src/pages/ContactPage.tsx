@@ -1,25 +1,66 @@
 import { useState, type FormEvent } from "react"
+import { PageMeta } from "../components/PageMeta"
 import { company } from "../data/company"
+
+type SubmitState = "idle" | "sending" | "success" | "error"
 
 export function ContactPage() {
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
-  const [topic, setTopic] = useState("Products")
+  const [phone, setPhone] = useState("")
+  const [topic, setTopic] = useState("Website project")
   const [message, setMessage] = useState("")
+  const [status, setStatus] = useState<SubmitState>("idle")
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const body = [`Name: ${name}`, `Email: ${email}`, "", message].join("\n")
-    const href = `mailto:${company.email}?subject=${encodeURIComponent(`Niyamstack — ${topic}`)}&body=${encodeURIComponent(body)}`
-    window.location.href = href
+    setStatus("sending")
+
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${company.email}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          phone,
+          topic,
+          message,
+          _subject: `Niyamstack website — ${topic}`,
+          _template: "table",
+        }),
+      })
+
+      if (!response.ok) {
+        throw new Error("Submit failed")
+      }
+
+      setStatus("success")
+      setName("")
+      setEmail("")
+      setPhone("")
+      setTopic("Website project")
+      setMessage("")
+    } catch {
+      setStatus("error")
+    }
   }
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <PageMeta
+        title="Contact Niyamstack | Website Projects & Propel Demo | Pune"
+        description={`Contact ${company.name} in ${company.city} for website development quotes, Propel demos, and partnerships. Email, phone, or WhatsApp.`}
+      />
+
       <p className="text-sm font-semibold tracking-wide text-brand uppercase">Contact Us</p>
-      <h1 className="mt-2 text-4xl font-extrabold tracking-tight text-navy">Talk to Niyamstack</h1>
+      <h1 className="mt-2 text-4xl font-extrabold tracking-tight text-navy">Let’s talk about your project</h1>
       <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-600">
-        Product interest, installation quotes, or partnerships — call sales or write to us.
+        Website quotes, Propel demos, or partnerships — send a message and we reply to your inbox.
+        Prefer chat? Use WhatsApp.
       </p>
 
       <div className="mt-10 grid gap-10 lg:grid-cols-5">
@@ -32,7 +73,7 @@ export function ContactPage() {
             <p className="mt-5 text-sm font-semibold text-navy">Address</p>
             <p className="mt-1 text-sm leading-6 text-slate-600">{company.address}</p>
 
-            <p className="mt-5 text-sm font-semibold text-navy">Sales</p>
+            <p className="mt-5 text-sm font-semibold text-navy">Phone</p>
             <a className="mt-1 block text-lg font-semibold text-brand hover:underline" href={company.phoneHref}>
               {company.phone}
             </a>
@@ -42,9 +83,13 @@ export function ContactPage() {
               {company.email}
             </a>
 
-            <p className="mt-5 text-sm font-semibold text-navy">Web</p>
-            <a className="mt-1 block text-brand hover:underline" href={company.website}>
-              {company.websiteLabel}
+            <a
+              href={company.whatsappHref}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-6 inline-flex w-full items-center justify-center rounded-full bg-emerald-600 px-5 py-3 text-sm font-semibold text-white hover:bg-emerald-500"
+            >
+              Chat on WhatsApp
             </a>
           </div>
         </div>
@@ -70,15 +115,28 @@ export function ContactPage() {
             />
           </label>
           <label className="text-sm font-medium text-navy">
+            Phone / WhatsApp
+            <input
+              value={phone}
+              onChange={(event) => setPhone(event.target.value)}
+              className="mt-1 w-full rounded-xl border border-line px-3 py-2.5 text-sm outline-none focus:border-brand"
+            />
+          </label>
+          <label className="text-sm font-medium text-navy">
             Topic
             <select
               value={topic}
               onChange={(event) => setTopic(event.target.value)}
               className="mt-1 w-full rounded-xl border border-line px-3 py-2.5 text-sm outline-none focus:border-brand"
             >
-              <option>Products</option>
-              <option>Pricing / installation quote</option>
-              <option>Demo request</option>
+              <option>Website project</option>
+              <option>Static Starter (1 page)</option>
+              <option>Static Business (5 pages)</option>
+              <option>Static Growth (10 pages)</option>
+              <option>Dynamic Standard</option>
+              <option>Dynamic Advanced</option>
+              <option>Custom web app</option>
+              <option>Propel demo / quote</option>
               <option>Partnership</option>
               <option>Other</option>
             </select>
@@ -93,11 +151,24 @@ export function ContactPage() {
               className="mt-1 w-full rounded-xl border border-line px-3 py-2.5 text-sm outline-none focus:border-brand"
             />
           </label>
+
+          {status === "success" ? (
+            <p className="rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+              Message sent. We will reply to your email soon. You can also reach us on WhatsApp.
+            </p>
+          ) : null}
+          {status === "error" ? (
+            <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
+              Could not send right now. Please email {company.email} or use WhatsApp.
+            </p>
+          ) : null}
+
           <button
             type="submit"
-            className="w-fit rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white hover:bg-brand-bright"
+            disabled={status === "sending"}
+            className="w-fit rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white hover:bg-brand-bright disabled:opacity-60"
           >
-            Open email to {company.email}
+            {status === "sending" ? "Sending…" : "Send message"}
           </button>
         </form>
       </div>
