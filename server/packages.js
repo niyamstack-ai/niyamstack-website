@@ -3,8 +3,8 @@ export const bookablePackages = {
   "static-starter": {
     id: "static-starter",
     name: "Static Starter",
-    priceInr: 10,
-    bookingInr: 10,
+    priceInr: 4999,
+    bookingInr: 4999,
   },
   "static-business": {
     id: "static-business",
