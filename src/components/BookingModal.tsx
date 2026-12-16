@@ -25,6 +25,7 @@ type BookingModalProps = {
 export function BookingModal({ pkg, open, phase, error, onClose, onSubmit }: BookingModalProps) {
   const titleId = useId()
   const panelRef = useRef<HTMLDivElement>(null)
+  const nameRef = useRef<HTMLInputElement>(null)
   const previouslyFocused = useRef<HTMLElement | null>(null)
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
@@ -39,14 +40,18 @@ export function BookingModal({ pkg, open, phase, error, onClose, onSubmit }: Boo
     previouslyFocused.current = document.activeElement as HTMLElement | null
     document.body.style.overflow = "hidden"
     const t = window.setTimeout(() => {
-      panelRef.current?.querySelector<HTMLElement>("input,button")?.focus()
+      if (phase === "form") {
+        nameRef.current?.focus()
+      } else {
+        panelRef.current?.querySelector<HTMLElement>("button,h2")?.focus?.()
+      }
     }, 0)
     return () => {
       window.clearTimeout(t)
       document.body.style.overflow = ""
       previouslyFocused.current?.focus?.()
     }
-  }, [open])
+  }, [open, phase])
 
   useEffect(() => {
     if (!open || phase !== "form") return
@@ -173,9 +178,11 @@ export function BookingModal({ pkg, open, phase, error, onClose, onSubmit }: Boo
             <label className="text-sm font-medium text-navy">
               Full name *
               <input
+                ref={nameRef}
                 required
                 value={name}
                 onChange={(event) => setName(event.target.value)}
+                autoComplete="name"
                 className="mt-1 w-full rounded-xl border border-line px-3 py-2.5 text-sm outline-none focus:border-brand"
               />
             </label>
