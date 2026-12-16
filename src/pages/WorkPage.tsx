@@ -1,60 +1,100 @@
+import { useMemo, useState } from "react"
 import { Link } from "react-router-dom"
 import { PageMeta } from "../components/PageMeta"
-import { PropelUiMockup, SiteMockup } from "../components/SiteMockup"
+import { PropelUiMockup } from "../components/SiteMockup"
 import { ProofStrip, Testimonials } from "../components/Testimonials"
 import { company } from "../data/company"
-import { workItems } from "../data/work"
+import { workFilters, workItems, type WorkKind } from "../data/work"
 
 export function WorkPage() {
+  const [filter, setFilter] = useState<"all" | WorkKind>("all")
+
+  const samples = useMemo(
+    () =>
+      filter === "all" ? workItems : workItems.filter((item) => item.kind === filter),
+    [filter],
+  )
+
   return (
     <div>
       <PageMeta
-        title="Our Work | Websites & Software | Niyamstack Pune"
-        description="100+ projects delivered by Niyamstack — Propel SaaS, illustrative website samples, and client ratings from Pune and across India."
+        title="Our Work | Website Samples & Propel | Niyamstack Pune"
+        description="See website design samples from Niyamstack — static, dynamic, and live SaaS like Propel. 100+ projects delivered from Pune."
         path="/work"
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <p className="text-sm font-semibold tracking-wide text-brand uppercase">Work</p>
-        <h1 className="mt-2 text-4xl font-extrabold tracking-tight text-navy">
-          Projects that prove we ship
-        </h1>
-        <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-600">
-          Live product software, website samples (illustrative layouts with brand areas blurred), and
-          ratings from teams we’ve worked with. Based in {company.city}.
-        </p>
+      <section className="relative overflow-hidden bg-navy text-white">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(14,165,233,0.25),transparent_45%)]" />
+        <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+          <p className="text-sm font-semibold tracking-[0.22em] text-sky-300 uppercase">Work</p>
+          <h1 className="mt-3 max-w-3xl text-4xl font-extrabold tracking-tight sm:text-5xl">
+            See our samples
+          </h1>
+          <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-200">
+            Real product work and polished website styles we ship — static brochure sites, dynamic
+            portals, and live SaaS. Samples show design quality only; we don’t list client brand
+            names here.
+          </p>
+        </div>
+      </section>
 
-        <div className="mt-10">
-          <ProofStrip />
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <ProofStrip />
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pb-6 sm:px-6">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="text-sm font-semibold tracking-wide text-brand uppercase">Gallery</p>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-navy">
+              10 website & product samples
+            </h2>
+            <p className="mt-2 max-w-2xl text-slate-600">
+              Browse static, dynamic, and SaaS looks. Pick a style you like — we’ll tailor it to
+              your business.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {workFilters.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setFilter(item.id)}
+                className={[
+                  "rounded-full px-4 py-2 text-sm font-semibold transition",
+                  filter === item.id
+                    ? "bg-navy text-white"
+                    : "border border-line bg-white text-navy hover:border-brand",
+                ].join(" ")}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-2">
-          {workItems.map((item) => (
-            <article
-              key={item.slug}
-              className="flex flex-col overflow-hidden rounded-2xl border border-line transition hover:border-brand/40 hover:shadow-md"
-            >
-              {item.slug === "propel" ? (
-                <PropelUiMockup className="rounded-none border-0" />
-              ) : item.image ? (
-                <img
-                  src={item.image}
-                  alt=""
-                  className="aspect-[16/10] w-full object-cover object-top"
-                />
-              ) : item.mock ? (
-                <SiteMockup
-                  accent={item.mock.accent}
-                  headline={item.mock.headline}
-                  blurredLabel={item.mock.blurredLabel}
-                  className="rounded-none border-0 border-b"
-                />
-              ) : null}
-              <div className="flex flex-1 flex-col p-6">
-                <p className="text-xs font-semibold tracking-wider text-brand uppercase">{item.type}</p>
-                <h2 className="mt-2 text-xl font-bold text-navy">{item.title}</h2>
-                <p className="mt-3 flex-1 text-sm leading-6 text-slate-600">{item.summary}</p>
-                <div className="mt-4 flex flex-wrap gap-2">
+        <div className="mt-10 grid gap-8 sm:grid-cols-2">
+          {samples.map((item) => (
+            <article key={item.slug} className="group flex flex-col">
+              <div className="overflow-hidden rounded-2xl border border-line bg-mist shadow-sm transition group-hover:border-brand/40 group-hover:shadow-lg">
+                {item.slug === "propel" ? (
+                  <PropelUiMockup className="rounded-none border-0" />
+                ) : item.image ? (
+                  <img
+                    src={item.image}
+                    alt=""
+                    className="aspect-[16/10] w-full object-cover object-top transition duration-500 group-hover:scale-[1.02]"
+                    loading="lazy"
+                  />
+                ) : null}
+              </div>
+              <div className="mt-4 flex flex-1 flex-col px-1">
+                <p className="text-xs font-semibold tracking-wider text-brand uppercase">
+                  {item.kindLabel}
+                </p>
+                <h3 className="mt-1 text-xl font-bold text-navy">{item.title}</h3>
+                <p className="mt-2 flex-1 text-sm leading-6 text-slate-600">{item.summary}</p>
+                <div className="mt-3 flex flex-wrap gap-2">
                   {item.tags.map((tag) => (
                     <span
                       key={tag}
@@ -69,36 +109,34 @@ export function WorkPage() {
                     href={item.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="mt-6 text-sm font-semibold text-brand hover:underline"
+                    className="mt-4 text-sm font-semibold text-brand hover:underline"
                   >
-                    Open live demo
+                    Open live demo →
                   </a>
                 ) : (
                   <Link
-                    to="/contact"
-                    className="mt-6 text-sm font-semibold text-brand hover:underline"
+                    to="/services#pricing"
+                    className="mt-4 text-sm font-semibold text-brand hover:underline"
                   >
-                    Ask about a similar site
+                    Get a site like this →
                   </Link>
                 )}
               </div>
             </article>
           ))}
         </div>
+      </section>
 
-        <p className="mt-6 text-xs leading-5 text-slate-500">
-          Website layouts marked “sample” use fictional brand names with blurred identity strips —
-          they illustrate style, not named live clients.
-        </p>
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+        <Testimonials />
+      </section>
 
-        <div className="mt-16">
-          <Testimonials />
-        </div>
-
-        <div className="mt-14 rounded-3xl bg-mist p-8">
-          <h2 className="text-2xl font-bold text-navy">Want your business here next?</h2>
+      <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+        <div className="rounded-3xl bg-mist p-8 sm:p-10">
+          <h2 className="text-2xl font-bold text-navy">Like a sample? We’ll build yours next.</h2>
           <p className="mt-3 max-w-2xl text-slate-600">
-            Share your goals and we will recommend static, dynamic, or custom — with a clear quote.
+            Book a package online or tell us what you need — static, dynamic, or custom. Based in{" "}
+            {company.city}.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
@@ -111,7 +149,7 @@ export function WorkPage() {
               href={company.whatsappHref}
               target="_blank"
               rel="noreferrer"
-              className="rounded-full border border-line px-6 py-3 text-sm font-semibold text-navy hover:border-brand"
+              className="rounded-full border border-line bg-white px-6 py-3 text-sm font-semibold text-navy hover:border-brand"
             >
               WhatsApp
             </a>

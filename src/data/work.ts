@@ -1,73 +1,123 @@
+export type WorkKind = "saas" | "static" | "dynamic"
+
 export type WorkItem = {
   slug: string
   title: string
-  type: string
+  kind: WorkKind
+  kindLabel: string
   summary: string
   href?: string
   image?: string
   tags: string[]
-  /** CSS mock theme fallback when no image */
-  mock?: {
-    accent: string
-    headline: string
-    blurredLabel: string
-    illustrative: boolean
-  }
 }
 
+/** Portfolio samples — no client/company names; design style only */
 export const workItems: WorkItem[] = [
   {
     slug: "propel",
-    title: "Propel — Coaching & Placement OS",
-    type: "SaaS product",
+    title: "Propel — coaching & placement OS",
+    kind: "saas",
+    kindLabel: "Live SaaS",
     summary:
-      "End-to-end platform for coaching institutes: admissions, academics, fees, placement, People/HR for staff, and a public institute website.",
+      "Admissions, academics, fees, placement, and People/HR for institutes — plus a public institute site.",
     href: "https://propel.testing.niyamstack.com/s/aarohan",
-    tags: ["Dynamic", "SaaS", "Education"],
+    tags: ["SaaS", "Education", "Dynamic"],
   },
   {
-    slug: "northline-clinic",
-    title: "Northline Clinic — sample layout",
-    type: "Illustrative website",
-    summary:
-      "Sample multi-section clinic site: services, doctors, map, and click-to-call. Brand name areas are blurred — fictional sample only.",
-    image: "/work/northline-clinic.png",
-    tags: ["Static", "Healthcare", "Pune-style"],
-    mock: {
-      accent: "#0ea5e9",
-      headline: "Care that feels close to home",
-      blurredLabel: "Northline Clinic",
-      illustrative: true,
-    },
+    slug: "clinic",
+    title: "Clinic & healthcare brochure",
+    kind: "static",
+    kindLabel: "Static website",
+    summary: "Trust-led hero, services, and appointment CTA — built for local clinics.",
+    image: "/work/sample-clinic.jpg",
+    tags: ["Static", "Healthcare"],
   },
   {
-    slug: "riverbend-tutors",
-    title: "Riverbend Tutors — sample layout",
-    type: "Illustrative website",
-    summary:
-      "Sample coaching landing page with batch highlights, enquiry form, and WhatsApp CTA. Fictional brand for portfolio style only.",
-    image: "/work/riverbend-tutors.png",
+    slug: "coaching",
+    title: "Coaching institute site",
+    kind: "static",
+    kindLabel: "Static website",
+    summary: "Courses, results, and enquiry flow for coaching brands.",
+    image: "/work/sample-coaching.jpg",
     tags: ["Static", "Education"],
-    mock: {
-      accent: "#1565c0",
-      headline: "Results-first coaching for board exams",
-      blurredLabel: "Riverbend Tutors",
-      illustrative: true,
-    },
   },
   {
-    slug: "oakstreet-retail",
-    title: "Oakstreet Retail — sample layout",
-    type: "Illustrative website",
-    summary:
-      "Sample local retail brochure: gallery, offers, location, and contact. Not a live client — illustrative mockup with blurred identity.",
-    image: "/work/oakstreet-retail.png",
+    slug: "retail",
+    title: "Boutique / retail lookbook",
+    kind: "static",
+    kindLabel: "Static website",
+    summary: "Product-forward homepage with collections and shop CTAs.",
+    image: "/work/sample-retail.jpg",
     tags: ["Static", "Retail"],
-    mock: {
-      accent: "#0078f0",
-      headline: "Everyday essentials, delivered with care",
-      blurredLabel: "Oakstreet Mart",
-      illustrative: true,
-    },
   },
+  {
+    slug: "restaurant",
+    title: "Restaurant & dining",
+    kind: "static",
+    kindLabel: "Static website",
+    summary: "Food photography hero, menu highlights, and table booking CTA.",
+    image: "/work/sample-restaurant.jpg",
+    tags: ["Static", "Hospitality"],
+  },
+  {
+    slug: "consulting",
+    title: "Consulting / professional services",
+    kind: "static",
+    kindLabel: "Static website",
+    summary: "Clean corporate storytelling with case-style cards and contact.",
+    image: "/work/sample-consulting.jpg",
+    tags: ["Static", "Services"],
+  },
+  {
+    slug: "realty",
+    title: "Real estate listings site",
+    kind: "dynamic",
+    kindLabel: "Dynamic website",
+    summary: "Property search, listing cards, and enquiry — updateable inventory style.",
+    image: "/work/sample-realty.jpg",
+    tags: ["Dynamic", "Real estate"],
+  },
+  {
+    slug: "fitness",
+    title: "Fitness & gym brand",
+    kind: "static",
+    kindLabel: "Static website",
+    summary: "Bold lifestyle hero, class strip, and join CTA for gyms.",
+    image: "/work/sample-fitness.jpg",
+    tags: ["Static", "Fitness"],
+  },
+  {
+    slug: "travel",
+    title: "Travel & tours",
+    kind: "dynamic",
+    kindLabel: "Dynamic website",
+    summary: "Destination hero, package cards, and trip enquiry — package-driven layout.",
+    image: "/work/sample-travel.jpg",
+    tags: ["Dynamic", "Travel"],
+  },
+  {
+    slug: "dental",
+    title: "Dental practice site",
+    kind: "static",
+    kindLabel: "Static website",
+    summary: "Bright clinical look with treatments grid and book-visit CTA.",
+    image: "/work/sample-dental.jpg",
+    tags: ["Static", "Healthcare"],
+  },
+  {
+    slug: "portal",
+    title: "Student / campus portal UI",
+    kind: "dynamic",
+    kindLabel: "Dynamic web app",
+    summary: "Dashboard-style portal for attendance, fees, and courses — CMS/admin ready.",
+    image: "/work/sample-portal.jpg",
+    tags: ["Dynamic", "Portal"],
+  },
+]
+
+export const workFilters: { id: "all" | WorkKind; label: string }[] = [
+  { id: "all", label: "All samples" },
+  { id: "static", label: "Static" },
+  { id: "dynamic", label: "Dynamic" },
+  { id: "saas", label: "SaaS" },
 ]
