@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react"
+import { countryCodes, defaultCountryDial } from "../data/countryCodes"
 import { formatInr, type WebsitePackage } from "../data/websitePackages"
 
 export type BookingDetails = {
@@ -21,7 +22,8 @@ type BookingModalProps = {
 export function BookingModal({ pkg, open, busy, error, onClose, onSubmit }: BookingModalProps) {
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
-  const [phone, setPhone] = useState("")
+  const [countryDial, setCountryDial] = useState(defaultCountryDial)
+  const [phoneLocal, setPhoneLocal] = useState("")
   const [businessName, setBusinessName] = useState("")
   const [projectNote, setProjectNote] = useState("")
 
@@ -37,10 +39,11 @@ export function BookingModal({ pkg, open, busy, error, onClose, onSubmit }: Book
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault()
+    const local = phoneLocal.replace(/\D/g, "")
     onSubmit({
       name: name.trim(),
       email: email.trim(),
-      phone: phone.trim(),
+      phone: `${countryDial}${local}`,
       businessName: businessName.trim(),
       projectNote: projectNote.trim(),
     })
@@ -92,16 +95,35 @@ export function BookingModal({ pkg, open, busy, error, onClose, onSubmit }: Book
               className="mt-1 w-full rounded-xl border border-line px-3 py-2.5 text-sm outline-none focus:border-brand"
             />
           </label>
-          <label className="text-sm font-medium text-navy">
-            Phone / WhatsApp *
-            <input
-              required
-              value={phone}
-              onChange={(event) => setPhone(event.target.value)}
-              placeholder="+91…"
-              className="mt-1 w-full rounded-xl border border-line px-3 py-2.5 text-sm outline-none focus:border-brand"
-            />
-          </label>
+          <div>
+            <p className="text-sm font-medium text-navy">Phone / WhatsApp *</p>
+            <div className="mt-1 flex gap-2">
+              <label className="sr-only" htmlFor="country-code">
+                Country code
+              </label>
+              <select
+                id="country-code"
+                value={countryDial}
+                onChange={(event) => setCountryDial(event.target.value)}
+                className="w-[9.5rem] shrink-0 rounded-xl border border-line bg-white px-2 py-2.5 text-sm outline-none focus:border-brand"
+              >
+                {countryCodes.map((country) => (
+                  <option key={`${country.code}-${country.dial}`} value={country.dial}>
+                    {country.dial} {country.code}
+                  </option>
+                ))}
+              </select>
+              <input
+                required
+                inputMode="numeric"
+                autoComplete="tel-national"
+                value={phoneLocal}
+                onChange={(event) => setPhoneLocal(event.target.value.replace(/[^\d\s-]/g, ""))}
+                placeholder="Mobile number"
+                className="min-w-0 flex-1 rounded-xl border border-line px-3 py-2.5 text-sm outline-none focus:border-brand"
+              />
+            </div>
+          </div>
           <label className="text-sm font-medium text-navy">
             Business / project name
             <input
