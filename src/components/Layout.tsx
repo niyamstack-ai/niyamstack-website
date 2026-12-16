@@ -129,17 +129,39 @@ export function Layout() {
       </main>
 
       <footer className="bg-navy text-slate-300">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-4">
-          <div className="md:col-span-2">
-            <Logo className="h-12 w-[min(100%,240px)] sm:h-14 sm:w-[280px]" />
-            <p className="mt-5 max-w-md text-sm leading-6 text-slate-400">
-              {company.name} builds websites for businesses and industry SaaS from {company.city}.
-              Static and dynamic sites. Live products like Propel.
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3">
+          <div>
+            <Logo className="h-11 w-[min(100%,220px)] sm:h-12 sm:w-[240px]" />
+            <p className="mt-5 max-w-sm text-sm leading-6 text-slate-400">
+              Websites and industry software from {company.city} — for clients across India and
+              worldwide.
             </p>
+            <div className="mt-6 space-y-2 text-sm">
+              <p>
+                <a className="text-slate-200 hover:text-white" href={company.phoneHref}>
+                  {company.phone}
+                </a>
+              </p>
+              <p>
+                <a className="text-slate-200 hover:text-white" href={`mailto:${company.email}`}>
+                  {company.email}
+                </a>
+              </p>
+              <p>
+                <a
+                  className="text-slate-200 hover:text-white"
+                  href={company.whatsappHref}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  WhatsApp
+                </a>
+              </p>
+            </div>
           </div>
           <div>
-            <p className="text-xs font-semibold tracking-wider text-sky-200 uppercase">Explore</p>
-            <ul className="mt-3 space-y-2 text-sm">
+            <p className="text-xs font-semibold tracking-wider text-sky-200/90 uppercase">Company</p>
+            <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
               <li>
                 <Link to="/services" className="hover:text-white">
                   Services
@@ -156,21 +178,6 @@ export function Layout() {
                 </Link>
               </li>
               <li>
-                <Link to="/website-development-pune" className="hover:text-white">
-                  Websites · Pune
-                </Link>
-              </li>
-              <li>
-                <Link to="/website-development-india" className="hover:text-white">
-                  Websites · India
-                </Link>
-              </li>
-              <li>
-                <Link to="/website-development" className="hover:text-white">
-                  Websites · Worldwide
-                </Link>
-              </li>
-              <li>
                 <Link to="/products" className="hover:text-white">
                   Products
                 </Link>
@@ -181,88 +188,81 @@ export function Layout() {
                 </Link>
               </li>
               <li>
-                <Link to="/coaching-institute-management-software" className="hover:text-white">
-                  Coaching software
-                </Link>
-              </li>
-              <li>
-                <Link to="/pricing" className="hover:text-white">
-                  Product plans
-                </Link>
-              </li>
-              <li>
-                <Link to="/stack" className="hover:text-white">
-                  How we install
-                </Link>
-              </li>
-              <li>
                 <Link to="/about" className="hover:text-white">
                   About
                 </Link>
               </li>
               <li>
                 <Link to="/contact" className="hover:text-white">
-                  Contact Us
+                  Contact
+                </Link>
+              </li>
+              <li>
+                <Link to="/stack" className="hover:text-white">
+                  Install
                 </Link>
               </li>
             </ul>
           </div>
           <div>
-            <p className="text-xs font-semibold tracking-wider text-sky-200 uppercase">Legal</p>
-            <ul className="mt-3 space-y-2 text-sm">
+            <p className="text-xs font-semibold tracking-wider text-sky-200/90 uppercase">Legal</p>
+            <ul className="mt-4 space-y-2.5 text-sm">
               <li>
                 <Link to="/terms" className="hover:text-white">
-                  Terms & Conditions
+                  Terms
                 </Link>
               </li>
               <li>
                 <Link to="/privacy" className="hover:text-white">
-                  Privacy Policy
+                  Privacy
                 </Link>
               </li>
               <li>
                 <Link to="/shipping" className="hover:text-white">
-                  Shipping Policy
+                  Shipping
                 </Link>
               </li>
               <li>
                 <Link to="/refund" className="hover:text-white">
-                  Refund & Cancellation
+                  Refunds
                 </Link>
-              </li>
-              <li>
-                <a
-                  className="hover:text-white"
-                  href={company.whatsappHref}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  WhatsApp
-                </a>
               </li>
             </ul>
           </div>
         </div>
         <div className="border-t border-white/10">
-          <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-5 text-xs text-slate-400 sm:px-6 md:flex-row md:items-center md:justify-between">
-            <div className="space-y-1">
-              <p>
-                {company.name} · {company.owner}
-              </p>
-              <p>{company.address}</p>
-              <p>
-                <a className="hover:text-white" href={company.phoneHref}>
-                  {company.phone}
-                </a>
-                {" · "}
-                <a className="hover:text-white" href={`mailto:${company.email}`}>
-                  {company.email}
-                </a>
+          <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-5 text-xs text-slate-500 sm:px-6">
+            <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
+              <div className="space-y-1 text-slate-400">
+                <p>
+                  © {new Date().getFullYear()} {company.name} · {company.owner}
+                </p>
+                <p>{company.address}</p>
+              </div>
+              <p className="tracking-[0.16em] text-sky-200/70 uppercase md:text-right">
+                Websites. Software. Built in Pune.
               </p>
             </div>
-            <p className="tracking-[0.18em] text-sky-200/80 uppercase">
-              Websites. Software. Built in Pune.
-            </p>
+            <nav
+              aria-label="Service areas"
+              className="flex flex-wrap gap-x-4 gap-y-1 border-t border-white/5 pt-4 text-[11px] text-slate-500"
+            >
+              <Link to="/website-development-pune" className="hover:text-slate-300">
+                Website development Pune
+              </Link>
+              <Link to="/website-development-india" className="hover:text-slate-300">
+                India
+              </Link>
+              <Link to="/website-development" className="hover:text-slate-300">
+                Worldwide
+              </Link>
+              <Link
+                to="/coaching-institute-management-software"
+                className="hover:text-slate-300"
+              >
+                Coaching software
+              </Link>
+            </nav>
           </div>
         </div>
       </footer>
