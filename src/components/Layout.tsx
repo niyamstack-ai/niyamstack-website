@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { Link, NavLink, Outlet, useLocation } from "react-router-dom"
+import { Link, Outlet, useLocation } from "react-router-dom"
 import { company } from "../data/company"
 import { Logo } from "./Logo"
 
@@ -54,17 +54,19 @@ export function Layout() {
           </Link>
 
           <nav className="hidden items-center gap-1 lg:flex">
-            {nav.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={"end" in item ? item.end : undefined}
-                className={() => linkClass(navActive(item))}
-                aria-current={navActive(item) ? "page" : undefined}
-              >
-                {item.label}
-              </NavLink>
-            ))}
+            {nav.map((item) => {
+              const active = navActive(item)
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className={linkClass(active)}
+                  aria-current={active ? "page" : undefined}
+                >
+                  {item.label}
+                </Link>
+              )
+            })}
             <a
               href={company.whatsappHref}
               target="_blank"
@@ -91,18 +93,20 @@ export function Layout() {
         {open ? (
           <div className="border-t border-white/10 bg-navy px-4 py-4 lg:hidden">
             <nav className="flex flex-col gap-1">
-              {nav.map((item) => (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  end={"end" in item ? item.end : undefined}
-                  className={() => linkClass(navActive(item))}
-                  aria-current={navActive(item) ? "page" : undefined}
-                  onClick={() => setOpen(false)}
-                >
-                  {item.label}
-                </NavLink>
-              ))}
+              {nav.map((item) => {
+                const active = navActive(item)
+                return (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    className={linkClass(active)}
+                    aria-current={active ? "page" : undefined}
+                    onClick={() => setOpen(false)}
+                  >
+                    {item.label}
+                  </Link>
+                )
+              })}
               <a
                 href={company.whatsappHref}
                 target="_blank"
