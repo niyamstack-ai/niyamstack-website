@@ -7,7 +7,8 @@ import { NotFoundPage } from "./NotFoundPage"
 
 export function SeoLanderPage() {
   const { pathname } = useLocation()
-  const lander = seoLanders.find((item) => item.path === pathname)
+  const normalized = pathname.replace(/\/+$/, "") || "/"
+  const lander = seoLanders.find((item) => item.path === normalized)
 
   useEffect(() => {
     if (!lander) return

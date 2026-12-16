@@ -6,26 +6,26 @@
 # Whitelist SPA paths (everything else → real 404)
 map $uri $is_spa_route {
     default 0;
-    / 1;
-    /services 1;
-    /work 1;
-    /website-development 1;
-    /website-development-pune 1;
-    /website-development-india 1;
-    /coaching-institute-software-india 1;
-    /coaching-institute-management-software 1;
-    /products 1;
-    ~^/products/[\w-]+$ 1;
-    /pricing 1;
-    /about 1;
-    /contact 1;
-    /stack 1;
-    /terms 1;
-    /privacy 1;
-    /shipping 1;
-    /refund 1;
-    /order-success 1;
-    /learn 1;
+    ~^/$ 1;
+    ~^/services/?$ 1;
+    ~^/work/?$ 1;
+    ~^/website-development/?$ 1;
+    ~^/website-development-pune/?$ 1;
+    ~^/website-development-india/?$ 1;
+    ~^/coaching-institute-software-india/?$ 1;
+    ~^/coaching-institute-management-software/?$ 1;
+    ~^/products/?$ 1;
+    ~^/products/[\w-]+/?$ 1;
+    ~^/pricing/?$ 1;
+    ~^/about/?$ 1;
+    ~^/contact/?$ 1;
+    ~^/stack/?$ 1;
+    ~^/terms/?$ 1;
+    ~^/privacy/?$ 1;
+    ~^/shipping/?$ 1;
+    ~^/refund/?$ 1;
+    ~^/order-success/?$ 1;
+    ~^/learn/?$ 1;
 }
 
 # HTTP → https://www
