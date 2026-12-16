@@ -2,6 +2,7 @@ import { useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import {
   formatInr,
+  formatOfferEnd,
   websiteAddons,
   websitePackages,
   whatsappBookHref,
@@ -55,7 +56,10 @@ function PackageCard({
           {pkg.bookOnline ? formatInr(pkg.price) : `${formatInr(pkg.price)}+`}
         </p>
         {save > 0 ? (
-          <p className="mt-1 text-sm font-medium text-emerald-700">You save {formatInr(save)}</p>
+          <p className="mt-1 text-sm font-medium text-emerald-700">
+            You save {formatInr(save)}
+            {pkg.rollingOffer ? ` · offer ends ${formatOfferEnd()}` : ""}
+          </p>
         ) : null}
         {pkg.bookOnline ? (
           <p className="mt-2 text-xs text-slate-500">
@@ -272,9 +276,9 @@ export function PackagePricing() {
       </div>
 
       <p className="mt-6 text-xs leading-5 text-slate-500">
-        Pune launch offer. Payments via Razorpay. After payment we email you a confirmation; Razorpay
-        sends the payment receipt. Domain and hosting are arranged at actual cost. GST extra if
-        applicable.
+        Pune launch offer on Static Business — current window ends {formatOfferEnd()}. Payments via
+        Razorpay. After payment we email you a confirmation; Razorpay sends the payment receipt.
+        Domain and hosting are arranged at actual cost. GST extra if applicable.
       </p>
 
       {selected ? (

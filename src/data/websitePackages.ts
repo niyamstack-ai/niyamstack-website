@@ -15,6 +15,8 @@ export type WebsitePackage = {
   bestFor: string
   inclusions: string[]
   bookOnline: boolean
+  /** Show rolling launch-offer end date (never permanently expires) */
+  rollingOffer?: boolean
 }
 
 export type WebsiteAddon = {
@@ -29,6 +31,23 @@ export function formatInr(amount: number) {
     currency: "INR",
     maximumFractionDigits: 0,
   }).format(amount)
+}
+
+/** Always ~within the next 15 days; when a window ends, rolls forward. Offer never stops. */
+export function rollingOfferEndDate(now = new Date(), cycleDays = 15): Date {
+  const dayMs = 24 * 60 * 60 * 1000
+  const epoch = Date.UTC(2025, 0, 1)
+  const elapsed = Math.max(0, now.getTime() - epoch)
+  const cycle = Math.floor(elapsed / (cycleDays * dayMs))
+  return new Date(epoch + (cycle + 1) * cycleDays * dayMs)
+}
+
+export function formatOfferEnd(date = rollingOfferEndDate()): string {
+  return date.toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  })
 }
 
 export const websitePackages: WebsitePackage[] = [
@@ -77,6 +96,7 @@ export const websitePackages: WebsitePackage[] = [
       "30 days free fixes after launch",
     ],
     bookOnline: true,
+    rollingOffer: true,
   },
   {
     id: "static-growth",

@@ -4,13 +4,14 @@ import { company } from "../data/company"
 
 export function ShippingPage() {
   return (
-    <LegalDocument eyebrow="Legal" title="Shipping Policy" updated="28 September 2026">
+    <LegalDocument eyebrow="Legal" title="Shipping & Digital Delivery" updated="16 December 2026">
       <section>
         <h2>1. Digital delivery only</h2>
         <p>
-          {company.name}, owned and operated by {company.owner}, sells software products and
-          related digital services. We do not ship physical goods. There is no courier,
-          postal, or logistics delivery associated with our orders.
+          {company.name}, owned and operated by {company.owner}, sells software products,
+          website packages, and related digital services. Fulfilment is digital — account
+          access, remote installation, or website go-live — not physical shipping. There is no
+          courier, postal, or logistics delivery associated with our orders.
         </p>
       </section>
 

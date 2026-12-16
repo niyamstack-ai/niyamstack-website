@@ -34,7 +34,7 @@ export function ProductDetailPage() {
             All products
           </Link>
           <p className="mt-6 text-sm font-semibold tracking-[0.2em] text-sky-300 uppercase">
-            {isLive ? "Live now" : "Coming soon"}
+            {product.statusLabel || (isLive ? "Live now" : "Coming soon")}
           </p>
           <h1 className="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">{product.name}</h1>
           <p className="mt-3 text-xl text-sky-100">{product.positioning}</p>
@@ -84,7 +84,7 @@ export function ProductDetailPage() {
         <div className="mt-10 rounded-2xl bg-mist p-6">
           <p className="text-sm text-slate-600">
             {product.name} follows the company rule: one-time installation, then a recurring Basic,
-            Pro, or Plus licence — on Niyamstack Cloud or a dedicated VPS (remote install, no site visit).
+            Pro, or Plus licence — on Niyamstack Cloud or a dedicated VPS (remote-first install).
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
             {isLive && product.demoUrl ? (

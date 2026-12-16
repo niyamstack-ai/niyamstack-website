@@ -43,6 +43,7 @@ export async function createPackageOrder(input: {
   phone: string
   businessName?: string
   projectNote?: string
+  companyUrl?: string
 }) {
   const response = await fetch(`${paymentsBase()}/api/payments/create-order`, {
     method: "POST",
@@ -74,6 +75,7 @@ export async function verifyPackagePayment(input: {
   phone: string
   businessName?: string
   projectNote?: string
+  companyUrl?: string
 }) {
   const response = await fetch(`${paymentsBase()}/api/payments/verify`, {
     method: "POST",
@@ -141,6 +143,7 @@ export async function bookPackageWithCheckout(
     phone: string
     businessName?: string
     projectNote?: string
+    companyUrl?: string
   },
   options?: {
     /** Called right after Razorpay reports payment success, before verify/emails */

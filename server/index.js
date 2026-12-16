@@ -4,18 +4,70 @@ import dotenv from "dotenv"
 import express from "express"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { mailConfigured, sendBookingEmails } from "./mail.js"
+import { mailConfigured, sendBookingEmails, sendContactEmail } from "./mail.js"
 import { bookablePackages } from "./packages.js"
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 dotenv.config({ path: path.join(__dirname, "..", ".env") })
 
 const app = express()
+app.disable("x-powered-by")
+
 const port = Number(process.env.PAYMENTS_PORT || 8787)
 const keyId = process.env.RAZORPAY_KEY_ID || ""
 const keySecret = process.env.RAZORPAY_KEY_SECRET || ""
 
-app.use(cors({ origin: true }))
+const allowedOrigins = (
+  process.env.ALLOWED_ORIGINS ||
+  "https://www.niyamstack.com,https://niyamstack.com,http://localhost:5173,http://localhost:5174,http://127.0.0.1:5173,http://127.0.0.1:5174"
+)
+  .split(",")
+  .map((item) => item.trim())
+  .filter(Boolean)
+
+/** @type {Map<string, number[]>} */
+const rateBuckets = new Map()
+
+function clientIp(req) {
+  const forwarded = req.headers["x-forwarded-for"]
+  if (typeof forwarded === "string" && forwarded.length > 0) {
+    return forwarded.split(",")[0].trim()
+  }
+  return req.socket.remoteAddress || "unknown"
+}
+
+function rateLimit(key, limit, windowMs) {
+  const now = Date.now()
+  const bucket = (rateBuckets.get(key) || []).filter((ts) => now - ts < windowMs)
+  if (bucket.length >= limit) {
+    rateBuckets.set(key, bucket)
+    return false
+  }
+  bucket.push(now)
+  rateBuckets.set(key, bucket)
+  return true
+}
+
+function originAllowed(req) {
+  const origin = req.headers.origin
+  if (!origin) {
+    // Same-origin or non-browser clients (health checks); still rate-limited
+    return true
+  }
+  return allowedOrigins.includes(origin)
+}
+
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true)
+        return
+      }
+      callback(new Error("Origin not allowed"))
+    },
+  }),
+)
 app.use(express.json({ limit: "48kb" }))
 
 function requireKeys(res) {
@@ -56,6 +108,32 @@ function validateCustomer(customer) {
   return null
 }
 
+function rejectIfBot(req, res) {
+  const honeypot = String(req.body?.companyUrl || req.body?.website || "").trim()
+  if (honeypot) {
+    console.warn("[abuse] honeypot filled", { ip: clientIp(req) })
+    res.status(400).json({ error: "Invalid request" })
+    return true
+  }
+  return false
+}
+
+function guardWrite(req, res, routeKey, limit) {
+  if (!originAllowed(req)) {
+    console.warn("[abuse] bad origin", { ip: clientIp(req), origin: req.headers.origin, routeKey })
+    res.status(403).json({ error: "Request not allowed" })
+    return false
+  }
+  const ip = clientIp(req)
+  if (!rateLimit(`${routeKey}:${ip}`, limit, 15 * 60 * 1000)) {
+    console.warn("[abuse] rate limit", { ip, routeKey })
+    res.status(429).json({ error: "Too many requests. Please try again in a few minutes." })
+    return false
+  }
+  if (rejectIfBot(req, res)) return false
+  return true
+}
+
 app.get("/api/payments/health", (_req, res) => {
   res.json({
     ok: true,
@@ -66,6 +144,7 @@ app.get("/api/payments/health", (_req, res) => {
 })
 
 app.post("/api/payments/create-order", async (req, res) => {
+  if (!guardWrite(req, res, "create-order", 8)) return
   if (!requireKeys(res)) return
 
   const packageId = String(req.body?.packageId || "")
@@ -144,6 +223,7 @@ app.post("/api/payments/create-order", async (req, res) => {
 })
 
 app.post("/api/payments/verify", async (req, res) => {
+  if (!guardWrite(req, res, "verify", 20)) return
   if (!requireKeys(res)) return
 
   const orderId = String(req.body?.orderId || "")
@@ -200,6 +280,43 @@ app.post("/api/payments/verify", async (req, res) => {
     bookingInr: pkg.bookingInr,
     email,
   })
+})
+
+app.post("/api/contact", async (req, res) => {
+  if (!guardWrite(req, res, "contact", 10)) return
+
+  const name = String(req.body?.name || "").trim().slice(0, 120)
+  const email = String(req.body?.email || "").trim().slice(0, 120)
+  const phone = String(req.body?.phone || "").trim().slice(0, 40)
+  const topic = String(req.body?.topic || "").trim().slice(0, 120)
+  const message = String(req.body?.message || "").trim().slice(0, 4000)
+
+  if (!name || name.length < 2) {
+    res.status(400).json({ error: "Please enter your name" })
+    return
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    res.status(400).json({ error: "Please enter a valid email" })
+    return
+  }
+  if (!message || message.length < 10) {
+    res.status(400).json({ error: "Please enter a short message" })
+    return
+  }
+
+  try {
+    const result = await sendContactEmail({ name, email, phone, topic, message })
+    if (!result.sent) {
+      res.status(503).json({ error: result.reason || "Email is not configured" })
+      return
+    }
+    res.json({ ok: true })
+  } catch (error) {
+    console.error("Contact email failed:", error)
+    res.status(502).json({
+      error: error instanceof Error ? error.message : "Could not send message",
+    })
+  }
 })
 
 app.listen(port, () => {

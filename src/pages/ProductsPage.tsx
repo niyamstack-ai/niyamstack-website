@@ -3,51 +3,93 @@ import { PageMeta } from "../components/PageMeta"
 import { products } from "../data/products"
 
 export function ProductsPage() {
+  const live = products.filter((product) => product.status === "live")
+  const roadmap = products.filter((product) => product.status !== "live")
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
       <PageMeta
-        title="Products | Propel & Industry SaaS | Niyamstack"
-        description="Niyamstack product family — Propel is live for coaching institutes. More industry SaaS products coming on one shared platform."
+        title="Products | Propel & People | Niyamstack"
+        description="Propel is live for coaching institutes, including the People HR module. More industry SaaS products are coming on the same platform."
+        path="/products"
       />
 
-      <p className="text-sm font-semibold tracking-wide text-brand uppercase">Product family</p>
+      <p className="text-sm font-semibold tracking-wide text-brand uppercase">Products</p>
       <h1 className="mt-2 text-4xl font-extrabold tracking-tight text-navy">
-        Seven products on one SaaS platform
+        Propel is live — People included
       </h1>
       <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-600">
-        Propel is live today. The rest of the lineup shares the same platform and sells as Basic,
-        Pro, or Plus — installation first, then a recurring licence.
+        Website packages for local businesses, plus Propel for coaching institutes. People (staff /
+        HR) ships as a live module inside Propel today.
       </p>
+
       <div className="mt-10 grid gap-5 lg:grid-cols-2">
-        {products.map((product) => (
-          <Link
+        {live.map((product) => (
+          <article
             key={product.slug}
-            to={`/products/${product.slug}`}
-            className="flex flex-col rounded-2xl border border-line p-7 transition hover:border-brand/40 hover:shadow-md"
+            className="flex flex-col rounded-3xl border border-brand/30 bg-white p-7 shadow-sm sm:p-8"
           >
-            <div className="flex items-start justify-between gap-3">
-              <h2 className="text-2xl font-bold text-navy">{product.name}</h2>
-              <span
-                className={[
-                  "rounded-full px-3 py-1 text-xs font-semibold",
-                  product.status === "live"
-                    ? "bg-emerald-50 text-emerald-700"
-                    : "bg-mist text-brand",
-                ].join(" ")}
-              >
-                {product.status === "live" ? "Live" : "Coming soon"}
-              </span>
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+                  {product.statusLabel || "Live"}
+                </span>
+                <h2 className="mt-3 text-3xl font-extrabold text-navy">{product.name}</h2>
+                <p className="mt-1 font-medium text-brand">{product.positioning}</p>
+              </div>
             </div>
-            <p className="mt-1 font-medium text-brand">{product.positioning}</p>
-            <p className="mt-3 text-sm leading-6 text-slate-600">{product.summary}</p>
-            <p className="mt-4 text-xs font-medium tracking-wide text-slate-500 uppercase">
+            <p className="mt-4 flex-1 text-sm leading-7 text-slate-600">{product.summary}</p>
+            <p className="mt-3 text-xs font-medium tracking-wide text-slate-500 uppercase">
               Buyer: {product.buyer}
             </p>
-            {product.status === "live" && product.demoUrl ? (
-              <span className="mt-4 text-sm font-semibold text-brand">See live demo →</span>
-            ) : null}
-          </Link>
+            <div className="mt-6 flex flex-wrap gap-3">
+              {product.demoUrl ? (
+                <a
+                  href={product.demoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-bright"
+                >
+                  See live demo
+                </a>
+              ) : null}
+              <Link
+                to={`/products/${product.slug}`}
+                className="rounded-full border border-line px-5 py-2.5 text-sm font-semibold text-navy hover:border-brand"
+              >
+                Explore {product.name}
+              </Link>
+              {product.slug === "propel" ? (
+                <Link
+                  to="/services#pricing"
+                  className="rounded-full border border-emerald-600/30 bg-emerald-50 px-5 py-2.5 text-sm font-semibold text-emerald-800 hover:bg-emerald-100"
+                >
+                  Website packages
+                </Link>
+              ) : null}
+            </div>
+          </article>
         ))}
+      </div>
+
+      <div className="mt-12 rounded-2xl bg-mist p-6 sm:p-8">
+        <h2 className="text-xl font-bold text-navy">Coming on the same platform</h2>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
+          Standalone products for clinics, schools, hotels, travel, and procurement — same install +
+          licence model. Ask if you want early access for your industry.
+        </p>
+        <ul className="mt-5 flex flex-wrap gap-2">
+          {roadmap.map((product) => (
+            <li key={product.slug}>
+              <Link
+                to={`/products/${product.slug}`}
+                className="inline-flex rounded-full border border-line bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 hover:border-brand hover:text-brand"
+              >
+                {product.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   )

@@ -1,64 +1,70 @@
 import { Link } from "react-router-dom"
 import { PageMeta } from "../components/PageMeta"
+import { PropelUiMockup } from "../components/SiteMockup"
+import { ProofStrip, Testimonials } from "../components/Testimonials"
 import { company } from "../data/company"
 import { products } from "../data/products"
 import { services } from "../data/services"
+import { formatInr, formatOfferEnd, websitePackages } from "../data/websitePackages"
 
 export function HomePage() {
   const propel = products.find((product) => product.slug === "propel")
+  const launch = websitePackages.find((pkg) => pkg.id === "static-business")
 
   return (
     <div>
       <PageMeta
         title="Website Development in Pune | Niyamstack Technologies"
         description="Niyamstack builds static and dynamic websites for businesses in Pune, India, and remote clients — plus Propel, our live coaching & placement software."
+        path="/"
       />
 
       <section className="relative overflow-hidden bg-navy text-white">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(14,165,233,0.28),transparent_42%),radial-gradient(circle_at_bottom_left,rgba(21,101,192,0.35),transparent_40%)]" />
-        <div className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
-          <p className="text-sm font-semibold tracking-[0.22em] text-sky-300 uppercase">
-            Website development · {company.city}, {company.country}
-          </p>
-          <h1 className="mt-5 max-w-4xl text-4xl font-extrabold tracking-tight sm:text-6xl">
-            Websites that get your business found.
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-200">
-            Niyamstack designs and builds static and dynamic websites for local businesses,
-            institutes, and growing brands — from Pune to clients across India and overseas. We
-            also build industry SaaS, starting with Propel for coaching institutes.
-          </p>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <Link
-              to="/services#pricing"
-              className="rounded-full bg-brand-bright px-6 py-3 text-sm font-semibold text-white hover:bg-sky-500"
-            >
-              Packages & pay online
-            </Link>
-            <Link
-              to="/contact"
-              className="rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10"
-            >
-              Get a quote
-            </Link>
-            <a
-              href={company.whatsappHref}
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-full border border-emerald-400/40 bg-emerald-500/15 px-6 py-3 text-sm font-semibold text-emerald-100 hover:bg-emerald-500/25"
-            >
-              WhatsApp us
-            </a>
+        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-2">
+          <div>
+            <p className="text-sm font-semibold tracking-[0.22em] text-sky-300 uppercase">
+              Niyamstack · {company.city}
+            </p>
+            <h1 className="mt-5 text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
+              Websites that get your business found.
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-8 text-slate-200">
+              Static and dynamic sites for local businesses — plus Propel, our live coaching &
+              placement software.
+            </p>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <Link
+                to="/services#pricing"
+                className="rounded-full bg-brand-bright px-6 py-3 text-sm font-semibold text-white hover:bg-sky-500"
+              >
+                Packages & pay online
+              </Link>
+              <Link
+                to="/contact"
+                className="rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10"
+              >
+                Get a quote
+              </Link>
+            </div>
+            {launch ? (
+              <p className="mt-6 text-sm text-sky-200">
+                Pune launch offer · 5-page site{" "}
+                <span className="line-through opacity-70">{formatInr(launch.mrp)}</span>{" "}
+                <span className="font-semibold text-white">{formatInr(launch.price)}</span>
+                {launch.rollingOffer ? <> · ends {formatOfferEnd()}</> : null}
+              </p>
+            ) : null}
           </div>
-          <p className="mt-6 text-sm text-sky-200">
-            Pune launch offer · 5-page site{" "}
-            <span className="line-through opacity-70">₹14,999</span>{" "}
-            <span className="font-semibold text-white">₹5,999</span> · Pay & book online
-          </p>
+          <PropelUiMockup className="shadow-2xl shadow-black/30" />
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <ProofStrip />
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-sm font-semibold tracking-wide text-brand uppercase">Services</p>
@@ -119,22 +125,21 @@ export function HomePage() {
                 </Link>
               </div>
             </div>
-            <div className="rounded-3xl bg-navy p-8 text-white">
-              <p className="text-xs font-semibold tracking-[0.2em] text-sky-300 uppercase">Also building</p>
-              <h3 className="mt-3 text-2xl font-bold">More industry products on one stack</h3>
-              <p className="mt-3 text-sm leading-7 text-slate-200">
-                HR, clinics, schools, hotels, travel, and procurement products are on the roadmap —
-                same platform foundations as Propel.
-              </p>
-              <Link to="/products" className="mt-6 inline-block text-sm font-semibold text-sky-300 hover:underline">
-                View product family
-              </Link>
-            </div>
+            <PropelUiMockup />
           </div>
         </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+        <Testimonials limit={2} />
+        <div className="mt-8">
+          <Link to="/work" className="text-sm font-semibold text-brand hover:underline">
+            See more work & reviews →
+          </Link>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
         <div className="rounded-3xl border border-line bg-white p-8 sm:p-10">
           <h2 className="text-2xl font-bold text-navy">Ready to start a website project?</h2>
           <p className="mt-3 max-w-2xl text-slate-600">
@@ -154,14 +159,6 @@ export function HomePage() {
             >
               See our work
             </Link>
-            <a
-              href={company.whatsappHref}
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-full border border-emerald-600/30 bg-emerald-50 px-6 py-3 text-sm font-semibold text-emerald-800 hover:bg-emerald-100"
-            >
-              Chat on WhatsApp
-            </a>
           </div>
         </div>
       </section>

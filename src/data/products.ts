@@ -14,6 +14,9 @@ export type Product = {
   featureCount: number
   summary: string
   status: ProductStatus
+  /** When set, product is live as a module inside another product (not standalone yet) */
+  liveInside?: string
+  statusLabel?: string
   demoUrl?: string
   highlights: ProductFeature[]
 }
@@ -28,27 +31,30 @@ export const products: Product[] = [
     status: "live",
     demoUrl: "https://propel.testing.niyamstack.com/s/aarohan",
     summary:
-      "Run coaching institutes from inquiry to enrollment, academics, fees, and campus placement on one operating system.",
+      "Run coaching institutes from inquiry to enrollment, academics, fees, placement, and staff/HR (People) on one operating system.",
     highlights: [
       { category: "Institute Setup", name: "Course catalog & batches", description: "Programs, fees, eligibility, faculty mapping, and batch lifecycle." },
       { category: "CRM & Admissions", name: "Inquiry to enrollment", description: "Lead capture, counseling pipeline, and conversion into enrolled students." },
       { category: "Student Information", name: "Student master profile", description: "One student record with documents, guardians, and lifecycle status." },
       { category: "Academics", name: "Timetable, attendance & exams", description: "Schedules, attendance, content library, assignments, and assessments." },
       { category: "Fees", name: "Fee plans & receipts", description: "Installments, collections, dues reminders, and ledgers." },
+      { category: "People / HR", name: "Staff & faculty HR", description: "Institute staff directory, attendance, leave, and payroll workflows inside Propel." },
       { category: "Placement", name: "Drives & ATS", description: "Company master, job drives, applications, and interview rounds." },
-      { category: "Readiness", name: "Skills & resumes", description: "Skills inventory, resume versions, and completeness scoring." },
       { category: "Communication", name: "Omnichannel alerts", description: "Email, SMS, WhatsApp, and institute announcements." },
     ],
   },
   {
     slug: "people",
     name: "People",
-    positioning: "Employee / HRMS Platform",
-    buyer: "HR head / SMB owner",
+    positioning: "Employee / HRMS — live inside Propel",
+    buyer: "Institute owner / HR head",
     featureCount: 100,
-    status: "coming_soon",
+    status: "live",
+    liveInside: "propel",
+    statusLabel: "Live in Propel",
+    demoUrl: "https://propel.testing.niyamstack.com/s/aarohan",
     summary:
-      "Hire, onboard, attend, pay, and offboard employees with India statutory payroll and self-service for staff and managers.",
+      "Staff and faculty HR for coaching institutes — directory, attendance, leave, and payroll workflows. Live today as a module inside Propel (not a separate standalone product yet).",
     highlights: [
       { category: "Organization", name: "Company & org structure", description: "Legal entities, departments, designations, org chart, and approval matrices." },
       { category: "Employee data", name: "Employee master", description: "Unique employee ID, documents, eKYC, probation, and directory." },

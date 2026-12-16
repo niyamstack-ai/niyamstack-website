@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { Link } from "react-router-dom"
+import { PageMeta } from "../components/PageMeta"
 import {
   comparison,
   formatInr,
@@ -17,16 +18,29 @@ export function PricingPage() {
 
   return (
     <div>
+      <PageMeta
+        title="Product Pricing | Propel SaaS Plans | Niyamstack"
+        description="Propel and Niyamstack SaaS pricing — installation plus recurring licence on Cloud or remote VPS. Looking for website packages? See Packages on Services."
+        path="/pricing"
+      />
+
       <section className="bg-navy text-white">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-          <p className="text-sm font-semibold tracking-[0.2em] text-sky-300 uppercase">Pricing</p>
+          <p className="text-sm font-semibold tracking-[0.2em] text-sky-300 uppercase">
+            Product pricing
+          </p>
           <h1 className="mt-3 max-w-3xl text-4xl font-extrabold tracking-tight sm:text-5xl">
             Install once. Pay as you run.
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-200">
-            Every Niyamstack product uses the same commercial rule: a one-time installation, then a
-            recurring licence. Choose Basic, Pro, or Plus. Default is Niyamstack Cloud. If you need
-            a private box, we install remotely on a VPS — we do not do on-prem or site visits.
+            SaaS products like Propel use a one-time installation, then a recurring licence. Choose
+            Basic, Pro, or Plus on Niyamstack Cloud — or we install remotely on your VPS.
+          </p>
+          <p className="mt-4 text-sm text-sky-200">
+            Need a business website instead?{" "}
+            <Link to="/services#pricing" className="font-semibold text-white underline">
+              View website packages & pay online
+            </Link>
           </p>
         </div>
       </section>
@@ -38,7 +52,7 @@ export function PricingPage() {
             <h2 className="mt-2 text-xl font-bold text-navy">Installation</h2>
             <p className="mt-2 text-sm leading-6 text-slate-600">
               Paid once per product go-live. Cloud is tenant setup and onboarding. Dedicated VPS is
-              a remote SSH install. We do not send anyone to your office or campus.
+              a remote SSH install — we work remote-first.
             </p>
           </article>
           <article className="rounded-2xl border border-line p-6">
@@ -180,9 +194,9 @@ export function PricingPage() {
         <div className="mt-10 rounded-2xl bg-navy p-8 text-white">
           <h2 className="text-xl font-bold">Same rule on every product</h2>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-200">
-            Propel, People, Care, Edunify, StayEase, AryaYatra, and VendorsHub all sell as Basic,
-            Pro, or Plus, with installation then a recurring licence. Hosting is Niyamstack Cloud or
-            a dedicated VPS installed over SSH. On-prem and site visits are not offered.
+            Propel and roadmap products sell as Basic, Pro, or Plus — installation then a recurring
+            licence on Niyamstack Cloud or a dedicated VPS. Delivery is remote-first over SSH and
+            online onboarding.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link

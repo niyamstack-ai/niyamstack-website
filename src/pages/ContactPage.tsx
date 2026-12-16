@@ -4,12 +4,18 @@ import { company } from "../data/company"
 
 type SubmitState = "idle" | "sending" | "success" | "error"
 
+function paymentsBase() {
+  const base = import.meta.env.VITE_PAYMENTS_API
+  return typeof base === "string" && base.length > 0 ? base.replace(/\/$/, "") : ""
+}
+
 export function ContactPage() {
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
   const [phone, setPhone] = useState("")
   const [topic, setTopic] = useState("Website project")
   const [message, setMessage] = useState("")
+  const [companyUrl, setCompanyUrl] = useState("")
   const [status, setStatus] = useState<SubmitState>("idle")
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -17,7 +23,7 @@ export function ContactPage() {
     setStatus("sending")
 
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${company.email}`, {
+      const response = await fetch(`${paymentsBase()}/api/contact`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -29,13 +35,13 @@ export function ContactPage() {
           phone,
           topic,
           message,
-          _subject: `Niyamstack website — ${topic}`,
-          _template: "table",
+          companyUrl,
         }),
       })
 
+      const data = (await response.json().catch(() => ({}))) as { error?: string }
       if (!response.ok) {
-        throw new Error("Submit failed")
+        throw new Error(data.error || "Submit failed")
       }
 
       setStatus("success")
@@ -44,6 +50,7 @@ export function ContactPage() {
       setPhone("")
       setTopic("Website project")
       setMessage("")
+      setCompanyUrl("")
     } catch {
       setStatus("error")
     }
@@ -149,6 +156,16 @@ export function ContactPage() {
               value={message}
               onChange={(event) => setMessage(event.target.value)}
               className="mt-1 w-full rounded-xl border border-line px-3 py-2.5 text-sm outline-none focus:border-brand"
+            />
+          </label>
+
+          <label className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden" aria-hidden>
+            Company website
+            <input
+              tabIndex={-1}
+              autoComplete="off"
+              value={companyUrl}
+              onChange={(event) => setCompanyUrl(event.target.value)}
             />
           </label>
 

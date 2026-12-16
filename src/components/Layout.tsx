@@ -5,9 +5,10 @@ import { Logo } from "./Logo"
 
 const nav = [
   { to: "/services", label: "Services" },
+  { to: "/services#pricing", label: "Packages" },
   { to: "/work", label: "Work" },
   { to: "/products", label: "Products" },
-  { to: "/pricing", label: "Pricing" },
+  { to: "/pricing", label: "Product pricing" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ]
@@ -34,7 +35,7 @@ export function Layout() {
       <header className="sticky top-0 z-40 border-b border-white/10 bg-navy/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
           <Link to="/" className="flex shrink-0 items-center" onClick={() => setOpen(false)}>
-            <Logo className="h-14 w-[min(100%,280px)] sm:h-16 sm:w-[320px] md:h-[4.75rem] md:w-[360px]" />
+            <Logo className="h-10 w-[min(100%,200px)] sm:h-11 sm:w-[220px] md:h-12 md:w-[240px]" />
           </Link>
 
           <nav className="hidden items-center gap-1 lg:flex">
@@ -100,7 +101,7 @@ export function Layout() {
       <footer className="bg-navy text-slate-300">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-4">
           <div className="md:col-span-2">
-            <Logo className="h-16 w-[min(100%,320px)] sm:h-20 sm:w-[380px]" />
+            <Logo className="h-12 w-[min(100%,240px)] sm:h-14 sm:w-[280px]" />
             <p className="mt-5 max-w-md text-sm leading-6 text-slate-400">
               {company.name} builds websites for businesses and industry SaaS from {company.city}.
               Static and dynamic sites. Live products like Propel.
@@ -120,6 +121,11 @@ export function Layout() {
                 </Link>
               </li>
               <li>
+                <Link to="/services#pricing" className="hover:text-white">
+                  Packages
+                </Link>
+              </li>
+              <li>
                 <Link to="/products" className="hover:text-white">
                   Products
                 </Link>
@@ -127,6 +133,16 @@ export function Layout() {
               <li>
                 <Link to="/products/propel" className="hover:text-white">
                   Propel
+                </Link>
+              </li>
+              <li>
+                <Link to="/pricing" className="hover:text-white">
+                  Product pricing
+                </Link>
+              </li>
+              <li>
+                <Link to="/stack" className="hover:text-white">
+                  How we install
                 </Link>
               </li>
               <li>

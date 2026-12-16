@@ -49,6 +49,15 @@ export function PrivacyPage() {
       </section>
 
       <section>
+        <h2>4A. Contact form</h2>
+        <p>
+          Messages sent through our website contact form are delivered to our team by email
+          using our own mail server credentials (SMTP). We use the details you submit only to
+          reply to your enquiry and related project communication.
+        </p>
+      </section>
+
+      <section>
         <h2>5. Sharing of information</h2>
         <p>
           We do not sell personal information. We may share information with service

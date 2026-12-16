@@ -114,6 +114,37 @@ export async function sendBookingEmails(order) {
   return { sent: true }
 }
 
+export async function sendContactEmail(input) {
+  const tx = transporter()
+  if (!tx) {
+    console.warn("SMTP_USER / SMTP_PASS not set — contact form cannot send.")
+    return { sent: false, reason: "smtp_not_configured" }
+  }
+
+  const from = process.env.SMTP_FROM || process.env.PROPEL_MAIL_FROM || mailUser()
+  const owners = notifyList()
+  const topic = input.topic || "General enquiry"
+
+  await tx.sendMail({
+    from: `"Niyamstack Contact" <${from}>`,
+    to: owners.join(", "),
+    replyTo: input.email,
+    subject: `Website contact — ${topic} — ${input.name}`,
+    html: `
+      <h2>New contact form message</h2>
+      <p><strong>Name:</strong> ${input.name}</p>
+      <p><strong>Email:</strong> ${input.email}</p>
+      <p><strong>Phone:</strong> ${input.phone || "—"}</p>
+      <p><strong>Topic:</strong> ${topic}</p>
+      <p><strong>Message:</strong></p>
+      <p>${String(input.message || "").replace(/\n/g, "<br />")}</p>
+      <p><strong>Time:</strong> ${new Date().toISOString()}</p>
+    `,
+  })
+
+  return { sent: true }
+}
+
 export function mailConfigured() {
   return Boolean(mailUser() && mailPass())
 }
