@@ -65,6 +65,8 @@ server {
     add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
     # Only on the www HTTPS server (after apex→www is live)
     add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+    # Razorpay Checkout + Google Fonts + JSON-LD inline
+    add_header Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://checkout.razorpay.com https://cdn.razorpay.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: blob:; connect-src 'self' https://api.razorpay.com https://lumberjack.razorpay.com https://checkout.razorpay.com; frame-src https://api.razorpay.com https://checkout.razorpay.com; form-action 'self' https://api.razorpay.com; frame-ancestors 'self'" always;
 
     error_page 404 /404.html;
 
