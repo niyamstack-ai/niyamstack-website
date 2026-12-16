@@ -156,6 +156,11 @@ export function Layout() {
                 </Link>
               </li>
               <li>
+                <Link to="/website-development-pune" className="hover:text-white">
+                  Websites · Pune
+                </Link>
+              </li>
+              <li>
                 <Link to="/website-development-india" className="hover:text-white">
                   Websites · India
                 </Link>
@@ -173,6 +178,11 @@ export function Layout() {
               <li>
                 <Link to="/products/propel" className="hover:text-white">
                   Propel
+                </Link>
+              </li>
+              <li>
+                <Link to="/coaching-institute-management-software" className="hover:text-white">
+                  Coaching software
                 </Link>
               </li>
               <li>

@@ -67,26 +67,6 @@ export function HomePage() {
 
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <ProofStrip />
-        <div className="mt-8 flex flex-wrap gap-3 text-sm">
-          <Link to="/website-development-pune" className="font-semibold text-brand hover:underline">
-            Website development Pune
-          </Link>
-          <span className="text-slate-300">·</span>
-          <Link to="/website-development-india" className="font-semibold text-brand hover:underline">
-            Website development India
-          </Link>
-          <span className="text-slate-300">·</span>
-          <Link to="/website-development" className="font-semibold text-brand hover:underline">
-            Worldwide / remote
-          </Link>
-          <span className="text-slate-300">·</span>
-          <Link
-            to="/coaching-institute-management-software"
-            className="font-semibold text-brand hover:underline"
-          >
-            Coaching software
-          </Link>
-        </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
