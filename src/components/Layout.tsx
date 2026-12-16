@@ -1,27 +1,29 @@
 import { useEffect, useState } from "react"
-import { Link, NavLink, Outlet } from "react-router-dom"
+import { Link, NavLink, Outlet, useLocation } from "react-router-dom"
 import { company } from "../data/company"
 import { Logo } from "./Logo"
 
 const nav = [
-  { to: "/services", label: "Services" },
-  { to: "/services#pricing", label: "Packages" },
+  { to: "/services", label: "Services", end: true },
+  { to: "/services#pricing", label: "Packages", hash: "pricing" },
   { to: "/work", label: "Work" },
   { to: "/products", label: "Products" },
-  { to: "/pricing", label: "Product pricing" },
+  { to: "/pricing", label: "Product plans" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
-]
+] as const
 
-function linkClass({ isActive }: { isActive: boolean }) {
+function linkClass(active: boolean) {
   return [
     "rounded-full px-3 py-2 text-sm font-medium transition",
-    isActive ? "bg-white/10 text-white" : "text-slate-200 hover:bg-white/5 hover:text-white",
+    active ? "bg-white/10 text-white" : "text-slate-200 hover:bg-white/5 hover:text-white",
   ].join(" ")
 }
 
 export function Layout() {
   const [open, setOpen] = useState(false)
+  const location = useLocation()
+  const hash = location.hash.replace(/^#/, "")
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : ""
@@ -29,6 +31,19 @@ export function Layout() {
       document.body.style.overflow = ""
     }
   }, [open])
+
+  function navActive(item: (typeof nav)[number]) {
+    if ("hash" in item && item.hash) {
+      return location.pathname === "/services" && hash === item.hash
+    }
+    if (item.to === "/services") {
+      return location.pathname === "/services" && hash !== "pricing"
+    }
+    if (item.to === "/products") {
+      return location.pathname === "/products" || location.pathname.startsWith("/products/")
+    }
+    return location.pathname === item.to
+  }
 
   return (
     <div className="flex min-h-svh flex-col bg-white">
@@ -40,7 +55,13 @@ export function Layout() {
 
           <nav className="hidden items-center gap-1 lg:flex">
             {nav.map((item) => (
-              <NavLink key={item.to} to={item.to} className={linkClass}>
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={"end" in item ? item.end : undefined}
+                className={() => linkClass(navActive(item))}
+                aria-current={navActive(item) ? "page" : undefined}
+              >
                 {item.label}
               </NavLink>
             ))}
@@ -74,7 +95,9 @@ export function Layout() {
                 <NavLink
                   key={item.to}
                   to={item.to}
-                  className={linkClass}
+                  end={"end" in item ? item.end : undefined}
+                  className={() => linkClass(navActive(item))}
+                  aria-current={navActive(item) ? "page" : undefined}
                   onClick={() => setOpen(false)}
                 >
                   {item.label}
@@ -137,7 +160,7 @@ export function Layout() {
               </li>
               <li>
                 <Link to="/pricing" className="hover:text-white">
-                  Product pricing
+                  Product plans
                 </Link>
               </li>
               <li>

@@ -57,8 +57,8 @@ export function HomePage() {
           </div>
           <div className="overflow-hidden rounded-2xl border border-white/10 shadow-2xl shadow-black/40">
             <img
-              src="/samples/sample-clinic.jpg"
-              alt=""
+              src="/samples/sample-clinic.webp"
+              alt="Sample business website design by Niyamstack"
               className="aspect-[16/10] w-full object-cover object-top"
             />
           </div>
@@ -132,9 +132,10 @@ export function HomePage() {
             </div>
             <div className="overflow-hidden rounded-2xl border border-line shadow-md">
               <img
-                src="/samples/sample-propel.jpg"
-                alt=""
+                src="/samples/sample-propel.webp"
+                alt="Propel coaching software dashboard sample"
                 className="aspect-[16/10] w-full object-cover object-top"
+                loading="lazy"
               />
             </div>
           </div>

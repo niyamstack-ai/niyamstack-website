@@ -64,11 +64,30 @@ app.use(
         callback(null, true)
         return
       }
-      callback(new Error("Origin not allowed"))
+      // false = deny without throwing (avoids Express 500 HTML error page)
+      callback(null, false)
     },
   }),
 )
 app.use(express.json({ limit: "48kb" }))
+
+app.use((err, _req, res, next) => {
+  if (err) {
+    const message = err.message || "Request failed"
+    if (message.includes("CORS") || message.includes("Origin")) {
+      res.status(403).json({ error: "Origin not allowed" })
+      return
+    }
+    if (err.type === "entity.parse.failed") {
+      res.status(400).json({ error: "Invalid JSON" })
+      return
+    }
+    console.error(err)
+    res.status(500).json({ error: "Server error" })
+    return
+  }
+  next()
+})
 
 function requireKeys(res) {
   if (!keyId || !keySecret) {

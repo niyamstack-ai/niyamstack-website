@@ -26,9 +26,14 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.niyamstack.com/pricing</loc>
+    <loc>https://www.niyamstack.com/products/people</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.niyamstack.com/pricing</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.niyamstack.com/about</loc>
@@ -42,8 +47,8 @@
   </url>
   <url>
     <loc>https://www.niyamstack.com/stack</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
   </url>
   <url>
     <loc>https://www.niyamstack.com/terms</loc>
@@ -58,11 +63,11 @@
   <url>
     <loc>https://www.niyamstack.com/shipping</loc>
     <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <priority>0.2</priority>
   </url>
   <url>
     <loc>https://www.niyamstack.com/refund</loc>
     <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <priority>0.2</priority>
   </url>
 </urlset>

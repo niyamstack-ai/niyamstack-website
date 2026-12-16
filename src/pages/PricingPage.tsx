@@ -19,25 +19,25 @@ export function PricingPage() {
   return (
     <div>
       <PageMeta
-        title="Product Pricing | Propel SaaS Plans | Niyamstack"
-        description="Propel and Niyamstack SaaS pricing — installation plus recurring licence on Cloud or remote VPS. Looking for website packages? See Packages on Services."
+        title="Product Plans | Propel SaaS | Niyamstack"
+        description="Propel SaaS plan structure — Basic, Pro, Plus. Request a quote for installation and licence. Looking for website packages with prices? See Packages."
         path="/pricing"
       />
 
       <section className="bg-navy text-white">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <p className="text-sm font-semibold tracking-[0.2em] text-sky-300 uppercase">
-            Product pricing
+            Product plans
           </p>
           <h1 className="mt-3 max-w-3xl text-4xl font-extrabold tracking-tight sm:text-5xl">
             Install once. Pay as you run.
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-200">
             SaaS products like Propel use a one-time installation, then a recurring licence. Choose
-            Basic, Pro, or Plus on Niyamstack Cloud — or we install remotely on your VPS.
+            Basic, Pro, or Plus — then request a quote. Final amounts depend on hosting and scope.
           </p>
           <p className="mt-4 text-sm text-sky-200">
-            Need a business website instead?{" "}
+            Need a business website with fixed online prices?{" "}
             <Link to="/services#pricing" className="font-semibold text-white underline">
               View website packages & pay online
             </Link>
@@ -137,8 +137,8 @@ export function PricingPage() {
           ))}
         </div>
         <p className="mt-6 text-center text-sm text-slate-500">
-          Rupee figures will be published here once you confirm them. Until then every amount shows
-          as On request — the plan structure will not change.
+          Amounts show as “On request” until we confirm hosting and plan for your institute. Request
+          a quote and we’ll send clear numbers — plan structure (Basic / Pro / Plus) stays the same.
         </p>
       </section>
 

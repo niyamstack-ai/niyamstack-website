@@ -8,6 +8,7 @@ export type WorkItem = {
   summary: string
   href?: string
   image?: string
+  imageAlt: string
   tags: string[]
 }
 
@@ -21,7 +22,8 @@ export const workItems: WorkItem[] = [
     summary:
       "Admissions, academics, fees, placement, and People/HR for institutes — plus a public institute site.",
     href: "https://propel.testing.niyamstack.com/s/aarohan",
-    image: "/samples/sample-propel.jpg",
+    image: "/samples/sample-propel.webp",
+    imageAlt: "Propel coaching software dashboard sample",
     tags: ["SaaS", "Education", "Dynamic"],
   },
   {
@@ -30,7 +32,8 @@ export const workItems: WorkItem[] = [
     kind: "static",
     kindLabel: "Static website",
     summary: "Trust-led hero, services, and appointment CTA — built for local clinics.",
-    image: "/samples/sample-clinic.jpg",
+    image: "/samples/sample-clinic.webp",
+    imageAlt: "Sample clinic website homepage design",
     tags: ["Static", "Healthcare"],
   },
   {
@@ -39,7 +42,8 @@ export const workItems: WorkItem[] = [
     kind: "static",
     kindLabel: "Static website",
     summary: "Courses, results, and enquiry flow for coaching brands.",
-    image: "/samples/sample-coaching.jpg",
+    image: "/samples/sample-coaching.webp",
+    imageAlt: "Sample coaching institute website homepage",
     tags: ["Static", "Education"],
   },
   {
@@ -48,7 +52,8 @@ export const workItems: WorkItem[] = [
     kind: "static",
     kindLabel: "Static website",
     summary: "Product-forward homepage with collections and shop CTAs.",
-    image: "/samples/sample-retail.jpg",
+    image: "/samples/sample-retail.webp",
+    imageAlt: "Sample retail boutique website homepage",
     tags: ["Static", "Retail"],
   },
   {
@@ -57,7 +62,8 @@ export const workItems: WorkItem[] = [
     kind: "static",
     kindLabel: "Static website",
     summary: "Food photography hero, menu highlights, and table booking CTA.",
-    image: "/samples/sample-restaurant.jpg",
+    image: "/samples/sample-restaurant.webp",
+    imageAlt: "Sample restaurant website homepage",
     tags: ["Static", "Hospitality"],
   },
   {
@@ -66,7 +72,8 @@ export const workItems: WorkItem[] = [
     kind: "static",
     kindLabel: "Static website",
     summary: "Clean corporate storytelling with case-style cards and contact.",
-    image: "/samples/sample-consulting.jpg",
+    image: "/samples/sample-consulting.webp",
+    imageAlt: "Sample consulting firm website homepage",
     tags: ["Static", "Services"],
   },
   {
@@ -75,7 +82,8 @@ export const workItems: WorkItem[] = [
     kind: "dynamic",
     kindLabel: "Dynamic website",
     summary: "Property search, listing cards, and enquiry — updateable inventory style.",
-    image: "/samples/sample-realty.jpg",
+    image: "/samples/sample-realty.webp",
+    imageAlt: "Sample real estate listings website",
     tags: ["Dynamic", "Real estate"],
   },
   {
@@ -84,7 +92,8 @@ export const workItems: WorkItem[] = [
     kind: "static",
     kindLabel: "Static website",
     summary: "Bold lifestyle hero, class strip, and join CTA for gyms.",
-    image: "/samples/sample-fitness.jpg",
+    image: "/samples/sample-fitness.webp",
+    imageAlt: "Sample fitness gym website homepage",
     tags: ["Static", "Fitness"],
   },
   {
@@ -93,7 +102,8 @@ export const workItems: WorkItem[] = [
     kind: "dynamic",
     kindLabel: "Dynamic website",
     summary: "Destination hero, package cards, and trip enquiry — package-driven layout.",
-    image: "/samples/sample-travel.jpg",
+    image: "/samples/sample-travel.webp",
+    imageAlt: "Sample travel and tours website homepage",
     tags: ["Dynamic", "Travel"],
   },
   {
@@ -102,7 +112,8 @@ export const workItems: WorkItem[] = [
     kind: "static",
     kindLabel: "Static website",
     summary: "Bright clinical look with treatments grid and book-visit CTA.",
-    image: "/samples/sample-dental.jpg",
+    image: "/samples/sample-dental.webp",
+    imageAlt: "Sample dental clinic website homepage",
     tags: ["Static", "Healthcare"],
   },
   {
@@ -111,7 +122,8 @@ export const workItems: WorkItem[] = [
     kind: "dynamic",
     kindLabel: "Dynamic web app",
     summary: "Dashboard-style portal for attendance, fees, and courses — CMS/admin ready.",
-    image: "/samples/sample-portal.jpg",
+    image: "/samples/sample-portal.webp",
+    imageAlt: "Sample student campus portal dashboard",
     tags: ["Dynamic", "Portal"],
   },
 ]

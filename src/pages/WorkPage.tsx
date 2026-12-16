@@ -79,9 +79,10 @@ export function WorkPage() {
                 {item.image ? (
                   <img
                     src={item.image}
-                    alt=""
+                    alt={item.imageAlt}
                     className="aspect-[16/10] w-full object-cover object-top transition duration-500 group-hover:scale-[1.02]"
                     loading="lazy"
+                    decoding="async"
                   />
                 ) : null}
               </div>
