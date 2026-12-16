@@ -25,12 +25,12 @@ export function OrderSuccessPage() {
       <h1 className="mt-2 text-4xl font-extrabold tracking-tight text-navy">Thank you — you’re in.</h1>
       <p className="mt-4 text-lg leading-8 text-slate-600">
         {pkg
-          ? `Your ${pkg.name} booking is reserved. Send us your business name and content on WhatsApp so we can start.`
-          : "If you completed payment on Razorpay, your slot is reserved. Message us on WhatsApp with your business name so we can start."}
+          ? `Your ${pkg.name} booking is reserved. Check your email for confirmation. Razorpay will also send a payment receipt.`
+          : "If you completed payment on Razorpay, your slot is reserved. Check your email for confirmation."}
       </p>
 
       <ol className="mt-8 list-decimal space-y-3 pl-5 text-sm leading-6 text-slate-600">
-        <li>WhatsApp us your business name, phone, and any logo/photos.</li>
+        <li>WhatsApp us your logo, photos, and website text.</li>
         <li>We confirm scope and timeline.</li>
         <li>We build, share a preview, then launch after final balance (if any).</li>
       </ol>

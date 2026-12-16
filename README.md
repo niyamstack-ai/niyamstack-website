@@ -11,14 +11,18 @@ npm run dev            # terminal 2 — Vite on :5174 (proxies /api → :8787)
 
 Build output is `dist/` (`npm run build`).
 
-## Razorpay Checkout (same as Propel)
+## Razorpay Checkout + booking emails
 
-Package booking uses **Razorpay Orders + Checkout.js** — the same popup flow as Propel.
+Package booking uses **Razorpay Orders + Checkout.js** (same popup as Propel).
+
+Flow: booking form → Razorpay pay → emails to owners + customer confirmation.
 
 1. Copy `.env.example` → `.env`
-2. Paste the **same** `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` you use for Propel
-3. Start the payments API (`npm run payments` or `dev:payments`)
-4. Click **Pay & book** on `/services#pricing`
+2. Paste Propel `RAZORPAY_KEY_ID` / `RAZORPAY_KEY_SECRET`
+3. For emails, create a **Gmail App Password** for `niyamstack@gmail.com` and set `SMTP_PASS`
+4. `ORDER_NOTIFY_TO` defaults to `niyamstack@gmail.com,deepak.kabra11@gmail.com`
+5. Start payments API (`npm run payments`) + Vite (`npm run dev`)
+6. Open `/services#pricing` → **Book & pay**
 
 ### Production (VPS)
 

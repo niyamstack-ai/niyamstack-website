@@ -8,35 +8,16 @@ import {
   type WebsitePackage,
 } from "../data/websitePackages"
 import { bookPackageWithCheckout } from "../lib/razorpayCheckout"
+import { BookingModal, type BookingDetails } from "./BookingModal"
 
-function PackageCard({ pkg }: { pkg: WebsitePackage }) {
-  const navigate = useNavigate()
-  const [paying, setPaying] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+function PackageCard({
+  pkg,
+  onBook,
+}: {
+  pkg: WebsitePackage
+  onBook: (pkg: WebsitePackage) => void
+}) {
   const save = pkg.mrp > 0 ? pkg.mrp - pkg.price : 0
-
-  async function onPayAndBook() {
-    if (!pkg.bookOnline) {
-      window.open(whatsappBookHref(pkg), "_blank", "noreferrer")
-      return
-    }
-
-    setError(null)
-    setPaying(true)
-    try {
-      await bookPackageWithCheckout(pkg.id)
-      navigate(`/order-success?package=${encodeURIComponent(pkg.id)}`)
-    } catch (err) {
-      const message = err instanceof Error ? err.message : "Payment failed"
-      if (message.includes("closed before paying")) {
-        setError(null)
-      } else {
-        setError(message)
-      }
-    } finally {
-      setPaying(false)
-    }
-  }
 
   return (
     <article
@@ -102,18 +83,19 @@ function PackageCard({ pkg }: { pkg: WebsitePackage }) {
       <div className="mt-6 flex flex-col gap-2">
         <button
           type="button"
-          disabled={paying}
-          onClick={() => void onPayAndBook()}
+          onClick={() => {
+            if (!pkg.bookOnline) {
+              window.open(whatsappBookHref(pkg), "_blank", "noreferrer")
+              return
+            }
+            onBook(pkg)
+          }}
           className={[
-            "inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-semibold text-white disabled:opacity-60",
+            "inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-semibold text-white",
             pkg.popular ? "bg-brand hover:bg-brand-bright" : "bg-navy hover:bg-navy-mid",
           ].join(" ")}
         >
-          {paying
-            ? "Opening Razorpay…"
-            : pkg.bookOnline
-              ? pkg.bookingLabel
-              : "Get a custom quote"}
+          {pkg.bookOnline ? "Book & pay" : "Get a custom quote"}
         </button>
         {pkg.bookOnline ? (
           <a
@@ -125,16 +107,38 @@ function PackageCard({ pkg }: { pkg: WebsitePackage }) {
             Prefer WhatsApp?
           </a>
         ) : null}
-        {error ? <p className="text-center text-xs text-red-600">{error}</p> : null}
       </div>
     </article>
   )
 }
 
 export function PackagePricing() {
+  const navigate = useNavigate()
+  const [selected, setSelected] = useState<WebsitePackage | null>(null)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
   const staticPackages = websitePackages.filter((pkg) => pkg.category === "static")
   const dynamicPackages = websitePackages.filter((pkg) => pkg.category === "dynamic")
   const customPackage = websitePackages.find((pkg) => pkg.category === "custom")
+
+  async function onSubmitBooking(details: BookingDetails) {
+    if (!selected) return
+    setError(null)
+    setBusy(true)
+    try {
+      await bookPackageWithCheckout(selected.id, details)
+      setSelected(null)
+      navigate(`/order-success?package=${encodeURIComponent(selected.id)}`)
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Payment failed"
+      if (!message.includes("closed before paying")) {
+        setError(message)
+      }
+    } finally {
+      setBusy(false)
+    }
+  }
 
   return (
     <div id="pricing" className="scroll-mt-24">
@@ -142,11 +146,11 @@ export function PackagePricing() {
         <div>
           <p className="text-sm font-semibold tracking-wide text-brand uppercase">Pune launch offer</p>
           <h2 className="mt-2 text-3xl font-bold tracking-tight text-navy">
-            Clear packages. Pay with Razorpay to book.
+            Clear packages. Book with details, then pay on Razorpay.
           </h2>
           <p className="mt-3 max-w-2xl text-slate-600">
-            Same Razorpay Checkout as Propel — UPI, cards, netbanking. Small packages are paid in
-            full; larger ones take 50% advance to reserve your slot.
+            Fill your name, phone, email and project note first. Then pay with the same Razorpay
+            Checkout used by Propel.
           </p>
         </div>
         <Link to="/contact" className="text-sm font-semibold text-brand hover:underline">
@@ -157,14 +161,14 @@ export function PackagePricing() {
       <h3 className="mt-10 text-lg font-bold text-navy">Static websites</h3>
       <div className="mt-4 grid gap-5 lg:grid-cols-3">
         {staticPackages.map((pkg) => (
-          <PackageCard key={pkg.id} pkg={pkg} />
+          <PackageCard key={pkg.id} pkg={pkg} onBook={setSelected} />
         ))}
       </div>
 
       <h3 className="mt-12 text-lg font-bold text-navy">Dynamic websites</h3>
       <div className="mt-4 grid gap-5 lg:grid-cols-2">
         {dynamicPackages.map((pkg) => (
-          <PackageCard key={pkg.id} pkg={pkg} />
+          <PackageCard key={pkg.id} pkg={pkg} onBook={setSelected} />
         ))}
       </div>
 
@@ -172,7 +176,7 @@ export function PackagePricing() {
         <div className="mt-12">
           <h3 className="text-lg font-bold text-navy">Custom software</h3>
           <div className="mt-4 max-w-xl">
-            <PackageCard pkg={customPackage} />
+            <PackageCard pkg={customPackage} onBook={setSelected} />
           </div>
         </div>
       ) : null}
@@ -233,16 +237,6 @@ export function PackagePricing() {
                 ))}
             </tr>
             <tr>
-              <td className="px-4 py-3 font-medium text-navy">WhatsApp + form</td>
-              {websitePackages
-                .filter((pkg) => pkg.bookOnline)
-                .map((pkg) => (
-                  <td key={pkg.id} className="px-4 py-3">
-                    Yes
-                  </td>
-                ))}
-            </tr>
-            <tr>
               <td className="px-4 py-3 font-medium text-navy">Delivery</td>
               {websitePackages
                 .filter((pkg) => pkg.bookOnline)
@@ -272,10 +266,26 @@ export function PackagePricing() {
       </div>
 
       <p className="mt-6 text-xs leading-5 text-slate-500">
-        Pune launch offer. Payments via Razorpay (same gateway as Propel). Domain and hosting are
-        arranged at actual cost in your name. GST extra if applicable. Client provides text and
-        photos. For advance bookings, remaining balance is due before go-live.
+        Pune launch offer. Payments via Razorpay. After payment we email you a confirmation; Razorpay
+        sends the payment receipt. Domain and hosting are arranged at actual cost. GST extra if
+        applicable.
       </p>
+
+      {selected ? (
+        <BookingModal
+          pkg={selected}
+          open
+          busy={busy}
+          error={error}
+          onClose={() => {
+            if (!busy) {
+              setSelected(null)
+              setError(null)
+            }
+          }}
+          onSubmit={(details) => void onSubmitBooking(details)}
+        />
+      ) : null}
     </div>
   )
 }

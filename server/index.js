@@ -4,6 +4,7 @@ import dotenv from "dotenv"
 import express from "express"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
+import { mailConfigured, sendBookingEmails } from "./mail.js"
 import { bookablePackages } from "./packages.js"
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -15,7 +16,7 @@ const keyId = process.env.RAZORPAY_KEY_ID || ""
 const keySecret = process.env.RAZORPAY_KEY_SECRET || ""
 
 app.use(cors({ origin: true }))
-app.use(express.json({ limit: "32kb" }))
+app.use(express.json({ limit: "48kb" }))
 
 function requireKeys(res) {
   if (!keyId || !keySecret) {
@@ -32,10 +33,34 @@ function authHeader() {
   return `Basic ${Buffer.from(`${keyId}:${keySecret}`).toString("base64")}`
 }
 
+function readCustomer(body) {
+  const customerName = String(body?.name || "").trim().slice(0, 120)
+  const customerEmail = String(body?.email || "").trim().slice(0, 120)
+  const customerPhone = String(body?.phone || "").trim().slice(0, 30)
+  const businessName = String(body?.businessName || "").trim().slice(0, 160)
+  const projectNote = String(body?.projectNote || "").trim().slice(0, 1000)
+  return { customerName, customerEmail, customerPhone, businessName, projectNote }
+}
+
+function validateCustomer(customer) {
+  if (!customer.customerName || customer.customerName.length < 2) {
+    return "Please enter your full name"
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customer.customerEmail)) {
+    return "Please enter a valid email"
+  }
+  const digits = customer.customerPhone.replace(/\D/g, "")
+  if (digits.length < 10) {
+    return "Please enter a valid phone / WhatsApp number"
+  }
+  return null
+}
+
 app.get("/api/payments/health", (_req, res) => {
   res.json({
     ok: true,
     razorpayConfigured: Boolean(keyId && keySecret),
+    mailConfigured: mailConfigured(),
     keyIdPrefix: keyId ? `${keyId.slice(0, 8)}…` : null,
   })
 })
@@ -50,9 +75,12 @@ app.post("/api/payments/create-order", async (req, res) => {
     return
   }
 
-  const customerName = String(req.body?.name || "").trim().slice(0, 120)
-  const customerEmail = String(req.body?.email || "").trim().slice(0, 120)
-  const customerPhone = String(req.body?.phone || "").trim().slice(0, 30)
+  const customer = readCustomer(req.body)
+  const invalid = validateCustomer(customer)
+  if (invalid) {
+    res.status(400).json({ error: invalid })
+    return
+  }
 
   const amountPaise = pkg.bookingInr * 100
   const receipt = `ns_${pkg.id}_${Date.now()}`.slice(0, 40)
@@ -74,9 +102,11 @@ app.post("/api/payments/create-order", async (req, res) => {
           packageName: pkg.name,
           packagePriceInr: String(pkg.priceInr),
           bookingInr: String(pkg.bookingInr),
-          customerName,
-          customerEmail,
-          customerPhone,
+          customerName: customer.customerName,
+          customerEmail: customer.customerEmail,
+          customerPhone: customer.customerPhone,
+          businessName: customer.businessName,
+          projectNote: customer.projectNote.slice(0, 200),
         },
       }),
     })
@@ -101,9 +131,9 @@ app.post("/api/payments/create-order", async (req, res) => {
       packageName: pkg.name,
       bookingInr: pkg.bookingInr,
       prefill: {
-        name: customerName || undefined,
-        email: customerEmail || undefined,
-        contact: customerPhone || undefined,
+        name: customer.customerName,
+        email: customer.customerEmail,
+        contact: customer.customerPhone,
       },
     })
   } catch (error) {
@@ -113,13 +143,14 @@ app.post("/api/payments/create-order", async (req, res) => {
   }
 })
 
-app.post("/api/payments/verify", (req, res) => {
+app.post("/api/payments/verify", async (req, res) => {
   if (!requireKeys(res)) return
 
   const orderId = String(req.body?.orderId || "")
   const paymentId = String(req.body?.paymentId || "")
   const signature = String(req.body?.signature || "")
   const packageId = String(req.body?.packageId || "")
+  const customer = readCustomer(req.body)
 
   const pkg = bookablePackages[packageId]
   if (!pkg || !orderId || !paymentId || !signature) {
@@ -137,6 +168,29 @@ app.post("/api/payments/verify", (req, res) => {
     return
   }
 
+  let email = { sent: false }
+  try {
+    email = await sendBookingEmails({
+      packageId: pkg.id,
+      packageName: pkg.name,
+      priceInr: pkg.priceInr,
+      bookingInr: pkg.bookingInr,
+      orderId,
+      paymentId,
+      customerName: customer.customerName || "Customer",
+      customerEmail: customer.customerEmail,
+      customerPhone: customer.customerPhone,
+      businessName: customer.businessName,
+      projectNote: customer.projectNote,
+    })
+  } catch (error) {
+    console.error("Booking email failed:", error)
+    email = {
+      sent: false,
+      reason: error instanceof Error ? error.message : "email_failed",
+    }
+  }
+
   res.json({
     ok: true,
     packageId: pkg.id,
@@ -144,6 +198,7 @@ app.post("/api/payments/verify", (req, res) => {
     orderId,
     paymentId,
     bookingInr: pkg.bookingInr,
+    email,
   })
 })
 
@@ -153,5 +208,10 @@ app.listen(port, () => {
     keyId && keySecret
       ? "Razorpay keys loaded (same account style as Propel)."
       : "WARNING: RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET missing.",
+  )
+  console.log(
+    mailConfigured()
+      ? "SMTP mail configured — owner + customer emails enabled."
+      : "WARNING: SMTP_USER / SMTP_PASS missing — emails disabled until set.",
   )
 })

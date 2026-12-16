@@ -38,16 +38,26 @@ async function loadScript() {
 
 export async function createPackageOrder(input: {
   packageId: string
-  name?: string
-  email?: string
-  phone?: string
+  name: string
+  email: string
+  phone: string
+  businessName?: string
+  projectNote?: string
 }) {
   const response = await fetch(`${paymentsBase()}/api/payments/create-order`, {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify(input),
   })
-  const data = (await response.json()) as CheckoutOrder & { error?: string }
+  const raw = await response.text()
+  let data: CheckoutOrder & { error?: string }
+  try {
+    data = JSON.parse(raw) as CheckoutOrder & { error?: string }
+  } catch {
+    throw new Error(
+      "Payment server not reachable. Start it with npm run payments (and restart npm run dev).",
+    )
+  }
   if (!response.ok) {
     throw new Error(data.error || "Could not start payment")
   }
@@ -59,13 +69,29 @@ export async function verifyPackagePayment(input: {
   orderId: string
   paymentId: string
   signature: string
+  name: string
+  email: string
+  phone: string
+  businessName?: string
+  projectNote?: string
 }) {
   const response = await fetch(`${paymentsBase()}/api/payments/verify`, {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify(input),
   })
-  const data = (await response.json()) as { ok?: boolean; error?: string; packageId?: string }
+  const raw = await response.text()
+  let data: { ok?: boolean; error?: string; packageId?: string; email?: { sent?: boolean } }
+  try {
+    data = JSON.parse(raw) as {
+      ok?: boolean
+      error?: string
+      packageId?: string
+      email?: { sent?: boolean }
+    }
+  } catch {
+    throw new Error("Payment verification failed — payment server not reachable")
+  }
   if (!response.ok || !data.ok) {
     throw new Error(data.error || "Payment verification failed")
   }
@@ -109,7 +135,13 @@ export async function openRazorpay(order: CheckoutOrder) {
 
 export async function bookPackageWithCheckout(
   packageId: string,
-  customer?: { name?: string; email?: string; phone?: string },
+  customer: {
+    name: string
+    email: string
+    phone: string
+    businessName?: string
+    projectNote?: string
+  },
 ) {
   const order = await createPackageOrder({ packageId, ...customer })
   const paid = await openRazorpay(order)
@@ -118,6 +150,7 @@ export async function bookPackageWithCheckout(
     orderId: paid.orderId,
     paymentId: paid.paymentId,
     signature: paid.signature,
+    ...customer,
   })
   return { packageId, paymentId: paid.paymentId }
 }
