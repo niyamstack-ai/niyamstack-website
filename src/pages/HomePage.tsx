@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom"
 import { PageMeta } from "../components/PageMeta"
-import { PropelUiMockup } from "../components/SiteMockup"
 import { ProofStrip, Testimonials } from "../components/Testimonials"
 import { company } from "../data/company"
 import { products } from "../data/products"
@@ -41,10 +40,10 @@ export function HomePage() {
                 Packages & pay online
               </Link>
               <Link
-                to="/contact"
+                to="/work"
                 className="rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10"
               >
-                Get a quote
+                See sample websites
               </Link>
             </div>
             {launch ? (
@@ -56,7 +55,13 @@ export function HomePage() {
               </p>
             ) : null}
           </div>
-          <PropelUiMockup className="shadow-2xl shadow-black/30" />
+          <div className="overflow-hidden rounded-2xl border border-white/10 shadow-2xl shadow-black/40">
+            <img
+              src="/samples/sample-clinic.jpg"
+              alt=""
+              className="aspect-[16/10] w-full object-cover object-top"
+            />
+          </div>
         </div>
       </section>
 
@@ -125,7 +130,13 @@ export function HomePage() {
                 </Link>
               </div>
             </div>
-            <PropelUiMockup />
+            <div className="overflow-hidden rounded-2xl border border-line shadow-md">
+              <img
+                src="/samples/sample-propel.jpg"
+                alt=""
+                className="aspect-[16/10] w-full object-cover object-top"
+              />
+            </div>
           </div>
         </div>
       </section>
