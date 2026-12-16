@@ -9,6 +9,11 @@ map $uri $is_spa_route {
     / 1;
     /services 1;
     /work 1;
+    /website-development 1;
+    /website-development-pune 1;
+    /website-development-india 1;
+    /coaching-institute-software-india 1;
+    /coaching-institute-management-software 1;
     /products 1;
     ~^/products/[\w-]+$ 1;
     /pricing 1;

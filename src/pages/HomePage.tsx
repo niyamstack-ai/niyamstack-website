@@ -13,8 +13,8 @@ export function HomePage() {
   return (
     <div>
       <PageMeta
-        title="Website Development in Pune | Niyamstack Technologies"
-        description="Niyamstack builds static and dynamic websites for businesses in Pune, India, and remote clients — plus Propel, our live coaching & placement software."
+        title="Website Development in Pune, India & Worldwide | Niyamstack"
+        description="Niyamstack builds static and dynamic websites for Pune, across India, and remote clients worldwide — plus Propel coaching institute software."
         path="/"
       />
 
@@ -23,14 +23,14 @@ export function HomePage() {
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-2">
           <div>
             <p className="text-sm font-semibold tracking-[0.22em] text-sky-300 uppercase">
-              Niyamstack · {company.city}
+              Niyamstack · {company.city} · India · Worldwide remote
             </p>
             <h1 className="mt-5 text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
               Websites that get your business found.
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-8 text-slate-200">
-              Static and dynamic sites for local businesses — plus Propel, our live coaching &
-              placement software.
+              Static and dynamic sites for businesses in Pune, across India, and remote clients
+              worldwide — plus Propel, our live coaching & placement software.
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
               <Link
@@ -67,6 +67,26 @@ export function HomePage() {
 
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <ProofStrip />
+        <div className="mt-8 flex flex-wrap gap-3 text-sm">
+          <Link to="/website-development-pune" className="font-semibold text-brand hover:underline">
+            Website development Pune
+          </Link>
+          <span className="text-slate-300">·</span>
+          <Link to="/website-development-india" className="font-semibold text-brand hover:underline">
+            Website development India
+          </Link>
+          <span className="text-slate-300">·</span>
+          <Link to="/website-development" className="font-semibold text-brand hover:underline">
+            Worldwide / remote
+          </Link>
+          <span className="text-slate-300">·</span>
+          <Link
+            to="/coaching-institute-management-software"
+            className="font-semibold text-brand hover:underline"
+          >
+            Coaching software
+          </Link>
+        </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">

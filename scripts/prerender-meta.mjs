@@ -14,9 +14,9 @@ const site = "https://www.niyamstack.com"
 const routes = [
   {
     path: "/",
-    title: "Website Development in Pune | Niyamstack Technologies",
+    title: "Website Development in Pune, India & Worldwide | Niyamstack",
     description:
-      "Niyamstack builds static and dynamic websites for businesses in Pune, India, and remote clients — plus Propel, our live coaching & placement software.",
+      "Niyamstack builds static and dynamic websites for Pune, across India, and remote clients worldwide — plus Propel coaching institute software.",
   },
   {
     path: "/services",
@@ -29,6 +29,36 @@ const routes = [
     title: "Our Work | Website Samples & Propel | Niyamstack Pune",
     description:
       "See website design samples from Niyamstack — static, dynamic, and live SaaS like Propel. 100+ projects delivered from Pune.",
+  },
+  {
+    path: "/website-development-pune",
+    title: "Website Development Company in Pune | Niyamstack",
+    description:
+      "Website development in Pune — static and dynamic business sites from ₹4,999. Local team in Tilekar Nagar. Pay online and book your package.",
+  },
+  {
+    path: "/website-development-india",
+    title: "Website Development Company in India | Affordable Packages | Niyamstack",
+    description:
+      "Affordable website development across India — static & dynamic packages, pay online, remote-friendly delivery from Pune. Serving businesses nationwide.",
+  },
+  {
+    path: "/website-development",
+    title: "Website Development for Global & Remote Clients | Niyamstack",
+    description:
+      "Hire Niyamstack for remote website development worldwide — static and dynamic business sites, English communication, clear packages, pay online.",
+  },
+  {
+    path: "/coaching-institute-software-india",
+    title: "Coaching Institute Software in India | Propel by Niyamstack",
+    description:
+      "Coaching institute management software for India — admissions CRM, fees, attendance, placement ATS, and staff HR. Propel by Niyamstack. Book a demo.",
+  },
+  {
+    path: "/coaching-institute-management-software",
+    title: "Coaching Institute Management Software | Propel | Niyamstack",
+    description:
+      "Coaching institute management software for admissions, fees, attendance, and placement. Propel by Niyamstack — cloud or remote VPS. Request a demo.",
   },
   {
     path: "/products",

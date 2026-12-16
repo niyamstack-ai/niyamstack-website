@@ -156,6 +156,16 @@ export function Layout() {
                 </Link>
               </li>
               <li>
+                <Link to="/website-development-india" className="hover:text-white">
+                  Websites · India
+                </Link>
+              </li>
+              <li>
+                <Link to="/website-development" className="hover:text-white">
+                  Websites · Worldwide
+                </Link>
+              </li>
+              <li>
                 <Link to="/products" className="hover:text-white">
                   Products
                 </Link>

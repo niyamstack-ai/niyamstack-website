@@ -15,6 +15,7 @@ import { ShippingPage } from "./pages/ShippingPage"
 import { StackPage } from "./pages/StackPage"
 import { TermsPage } from "./pages/TermsPage"
 import { NotFoundPage } from "./pages/NotFoundPage"
+import { SeoLanderPage } from "./pages/SeoLanderPage"
 import { WorkPage } from "./pages/WorkPage"
 
 function ScrollToTop() {
@@ -42,6 +43,11 @@ export default function App() {
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/order-success" element={<OrderSuccessPage />} />
           <Route path="/work" element={<WorkPage />} />
+          <Route path="/website-development" element={<SeoLanderPage />} />
+          <Route path="/website-development-pune" element={<SeoLanderPage />} />
+          <Route path="/website-development-india" element={<SeoLanderPage />} />
+          <Route path="/coaching-institute-software-india" element={<SeoLanderPage />} />
+          <Route path="/coaching-institute-management-software" element={<SeoLanderPage />} />
           <Route path="/products" element={<ProductsPage />} />
           <Route path="/products/:slug" element={<ProductDetailPage />} />
           <Route path="/stack" element={<StackPage />} />
