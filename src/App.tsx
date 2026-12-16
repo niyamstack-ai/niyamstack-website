@@ -14,6 +14,7 @@ import { ServicesPage } from "./pages/ServicesPage"
 import { ShippingPage } from "./pages/ShippingPage"
 import { StackPage } from "./pages/StackPage"
 import { TermsPage } from "./pages/TermsPage"
+import { NotFoundPage } from "./pages/NotFoundPage"
 import { WorkPage } from "./pages/WorkPage"
 
 function ScrollToTop() {
@@ -52,6 +53,7 @@ export default function App() {
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/shipping" element={<ShippingPage />} />
           <Route path="/refund" element={<RefundPage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
     </>

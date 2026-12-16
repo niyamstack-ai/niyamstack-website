@@ -1,44 +1,70 @@
 # Example nginx site for niyamstack.com
-# Goals: force www, SPA fallback, API proxy, security headers
+# Goals: force www, real 404s for unknown paths, API proxy, security headers
 #
 # Apply on VPS, then: nginx -t && systemctl reload nginx
 
-# Apex → www
+# Whitelist SPA paths (everything else → real 404)
+map $uri $is_spa_route {
+    default 0;
+    / 1;
+    /services 1;
+    /work 1;
+    /products 1;
+    ~^/products/[\w-]+$ 1;
+    /pricing 1;
+    /about 1;
+    /contact 1;
+    /stack 1;
+    /terms 1;
+    /privacy 1;
+    /shipping 1;
+    /refund 1;
+    /order-success 1;
+    /learn 1;
+}
+
+# HTTP → https://www
 server {
     listen 80;
     listen [::]:80;
-    server_name niyamstack.com;
+    server_name niyamstack.com www.niyamstack.com;
     return 301 https://www.niyamstack.com$request_uri;
 }
 
+# HTTPS apex → www
 server {
-    listen 443 ssl http2;
-    listen [::]:443 ssl http2;
+    listen 443 ssl;
+    listen [::]:443 ssl;
     server_name niyamstack.com;
-    # ssl_certificate ...;
-    # ssl_certificate_key ...;
+
+    ssl_certificate /etc/letsencrypt/live/niyamstack.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/niyamstack.com/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+
     return 301 https://www.niyamstack.com$request_uri;
 }
 
+# www — real site
 server {
-    listen 443 ssl http2;
-    listen [::]:443 ssl http2;
+    listen 443 ssl;
+    listen [::]:443 ssl;
     server_name www.niyamstack.com;
 
-    # ssl_certificate ...;
-    # ssl_certificate_key ...;
+    ssl_certificate /etc/letsencrypt/live/niyamstack.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/niyamstack.com/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
 
     root /var/www/niyamstack.com/dist;
     index index.html;
 
-    # Security headers
     add_header X-Content-Type-Options "nosniff" always;
     add_header Referrer-Policy "strict-origin-when-cross-origin" always;
     add_header X-Frame-Options "SAMEORIGIN" always;
     add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
-    add_header Content-Security-Policy "default-src 'self'; script-src 'self' https://checkout.razorpay.com 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://api.razorpay.com; frame-src https://api.razorpay.com https://checkout.razorpay.com; frame-ancestors 'self'" always;
-    # After HTTPS is stable on www only, enable:
-    # add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+
+    error_page 404 /404.html;
 
     location /api/ {
         proxy_pass http://127.0.0.1:8787;
@@ -49,25 +75,31 @@ server {
         proxy_set_header X-Forwarded-Proto $scheme;
     }
 
-    # Real files (assets, robots, sitemap) — 404 if missing
-    location /assets/ {
-        try_files $uri =404;
-        add_header Cache-Control "public, max-age=31536000, immutable";
-    }
-
-    # Portfolio images — keep under /samples (never /work — that is an SPA route)
     location /samples/ {
         try_files $uri =404;
         add_header Cache-Control "public, max-age=604800";
+    }
+
+    location /assets/ {
+        try_files $uri =404;
+        add_header Cache-Control "public, max-age=31536000, immutable";
     }
 
     location = /robots.txt { try_files $uri =404; }
     location = /sitemap.xml { try_files $uri =404; }
     location = /favicon.png { try_files $uri =404; }
     location = /og-default.png { try_files $uri =404; }
+    location = /apple-touch-icon.png { try_files $uri =404; }
+    location = /404.html { internal; }
 
-    # SPA routes
     location / {
-        try_files $uri $uri/ /index.html;
+        try_files $uri @spa;
+    }
+
+    location @spa {
+        if ($is_spa_route = 0) {
+            return 404;
+        }
+        rewrite ^ /index.html last;
     }
 }
