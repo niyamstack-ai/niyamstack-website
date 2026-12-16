@@ -96,8 +96,9 @@ server {
     location = /apple-touch-icon.png { try_files $uri =404; }
     location = /404.html { internal; }
 
+    # $uri/ is required so /services serves dist/services/index.html (prerender shells)
     location / {
-        try_files $uri @spa;
+        try_files $uri $uri/ @spa;
     }
 
     location @spa {

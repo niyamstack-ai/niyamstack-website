@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "dev:payments": "npm --prefix server run dev",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node scripts/prerender-meta.mjs",
+    "prerender": "node scripts/prerender-meta.mjs",
     "lint": "oxlint",
     "preview": "vite preview",
     "payments": "npm --prefix server start"
