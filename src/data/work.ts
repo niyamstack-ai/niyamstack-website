@@ -21,6 +21,7 @@ export const workItems: WorkItem[] = [
     summary:
       "Admissions, academics, fees, placement, and People/HR for institutes — plus a public institute site.",
     href: "https://propel.testing.niyamstack.com/s/aarohan",
+    image: "/work/sample-propel.jpg",
     tags: ["SaaS", "Education", "Dynamic"],
   },
   {

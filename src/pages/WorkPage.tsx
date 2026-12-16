@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react"
 import { Link } from "react-router-dom"
 import { PageMeta } from "../components/PageMeta"
-import { PropelUiMockup } from "../components/SiteMockup"
 import { ProofStrip, Testimonials } from "../components/Testimonials"
 import { company } from "../data/company"
 import { workFilters, workItems, type WorkKind } from "../data/work"
@@ -77,9 +76,7 @@ export function WorkPage() {
           {samples.map((item) => (
             <article key={item.slug} className="group flex flex-col">
               <div className="overflow-hidden rounded-2xl border border-line bg-mist shadow-sm transition group-hover:border-brand/40 group-hover:shadow-lg">
-                {item.slug === "propel" ? (
-                  <PropelUiMockup className="rounded-none border-0" />
-                ) : item.image ? (
+                {item.image ? (
                   <img
                     src={item.image}
                     alt=""
