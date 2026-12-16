@@ -19,6 +19,7 @@ export function OrderSuccessPage() {
       <PageMeta
         title="Order booked | Niyamstack"
         description="Your website package booking with Niyamstack was received. Share your business details on WhatsApp to begin."
+        path="/order-success"
       />
 
       <p className="text-sm font-semibold tracking-wide text-emerald-700 uppercase">Order booked</p>

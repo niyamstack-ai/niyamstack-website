@@ -9,6 +9,7 @@ export function AboutPage() {
       <PageMeta
         title={`About ${company.name} | Website Development & SaaS | ${company.city}`}
         description={`${company.name} builds websites for businesses and industry SaaS products from ${company.city}, ${company.country}. Owned by ${company.owner}.`}
+        path="/about"
       />
 
       <section className="bg-navy">

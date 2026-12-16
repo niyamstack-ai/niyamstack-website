@@ -61,6 +61,7 @@ export function ContactPage() {
       <PageMeta
         title="Contact Niyamstack | Website Projects & Propel Demo | Pune"
         description={`Contact ${company.name} in ${company.city} for website development quotes, Propel demos, and partnerships. Email, phone, or WhatsApp.`}
+        path="/contact"
       />
 
       <p className="text-sm font-semibold tracking-wide text-brand uppercase">Contact Us</p>

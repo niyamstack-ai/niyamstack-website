@@ -24,8 +24,17 @@ export function ProductDetailPage() {
   return (
     <div>
       <PageMeta
-        title={`${product.name} | ${product.positioning} | Niyamstack`}
-        description={product.summary}
+        title={
+          product.slug === "propel"
+            ? "Propel | Coaching Institute Management Software | Niyamstack"
+            : `${product.name} | ${product.positioning} | Niyamstack`
+        }
+        description={
+          product.slug === "propel"
+            ? "Propel coaching institute software — admissions CRM, fees, attendance, placement ATS, and People/HR. Live demo from Niyamstack, Pune."
+            : product.summary
+        }
+        path={`/products/${product.slug}`}
       />
 
       <section className="bg-navy text-white">

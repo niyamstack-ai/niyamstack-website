@@ -8,6 +8,7 @@ export function RefundPage() {
       eyebrow="Legal"
       title="Refund & Cancellation Policy"
       updated="28 September 2026"
+      path="/refund"
     >
       <section>
         <h2>1. No refunds</h2>

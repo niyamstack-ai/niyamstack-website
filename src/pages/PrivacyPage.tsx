@@ -4,7 +4,7 @@ import { company } from "../data/company"
 
 export function PrivacyPage() {
   return (
-    <LegalDocument eyebrow="Legal" title="Privacy Policy" updated="28 September 2026">
+    <LegalDocument eyebrow="Legal" title="Privacy Policy" updated="28 September 2026" path="/privacy">
       <section>
         <h2>1. Introduction</h2>
         <p>

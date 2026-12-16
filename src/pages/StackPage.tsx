@@ -1,3 +1,4 @@
+import { PageMeta } from "../components/PageMeta"
 import { architectureFlow, platformCapabilities, stackItems } from "../data/stack"
 
 const layers = ["Frontend", "Backend", "Data", "Ops"] as const
@@ -5,6 +6,11 @@ const layers = ["Frontend", "Backend", "Data", "Ops"] as const
 export function StackPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <PageMeta
+        title="How We Install | Cloud & Remote VPS | Niyamstack"
+        description="Niyamstack products run on one engineering stack — Cloud or remote VPS install. How we deliver software without on-site visits."
+        path="/stack"
+      />
       <p className="text-sm font-semibold tracking-wide text-brand uppercase">The Niyamstack</p>
       <h1 className="mt-2 text-4xl font-extrabold tracking-tight text-navy">One stack. Every product.</h1>
       <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-600">

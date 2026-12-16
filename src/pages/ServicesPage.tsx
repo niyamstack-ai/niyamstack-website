@@ -10,6 +10,7 @@ export function ServicesPage() {
       <PageMeta
         title="Website Packages in Pune | Static from ₹4,999 | Niyamstack"
         description="Pune launch offer: 1-page website ₹4,999, 5-page business site ₹5,999, dynamic sites from ₹14,999. Pay online with Razorpay to book your order."
+        path="/services"
       />
 
       <section className="bg-navy text-white">

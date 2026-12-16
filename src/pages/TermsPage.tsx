@@ -4,7 +4,12 @@ import { company } from "../data/company"
 
 export function TermsPage() {
   return (
-    <LegalDocument eyebrow="Legal" title="Terms & Conditions" updated="28 September 2026">
+    <LegalDocument
+      eyebrow="Legal"
+      title="Terms & Conditions"
+      updated="28 September 2026"
+      path="/terms"
+    >
       <section>
         <h2>1. About these terms</h2>
         <p>

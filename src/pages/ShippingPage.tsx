@@ -4,7 +4,12 @@ import { company } from "../data/company"
 
 export function ShippingPage() {
   return (
-    <LegalDocument eyebrow="Legal" title="Shipping & Digital Delivery" updated="16 December 2026">
+    <LegalDocument
+      eyebrow="Legal"
+      title="Shipping & Digital Delivery"
+      updated="16 December 2026"
+      path="/shipping"
+    >
       <section>
         <h2>1. Digital delivery only</h2>
         <p>
