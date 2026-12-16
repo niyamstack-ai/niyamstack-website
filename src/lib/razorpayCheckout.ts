@@ -142,9 +142,14 @@ export async function bookPackageWithCheckout(
     businessName?: string
     projectNote?: string
   },
+  options?: {
+    /** Called right after Razorpay reports payment success, before verify/emails */
+    onPaymentCaptured?: () => void
+  },
 ) {
   const order = await createPackageOrder({ packageId, ...customer })
   const paid = await openRazorpay(order)
+  options?.onPaymentCaptured?.()
   await verifyPackagePayment({
     packageId,
     orderId: paid.orderId,

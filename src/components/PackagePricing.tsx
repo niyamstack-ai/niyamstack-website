@@ -8,7 +8,7 @@ import {
   type WebsitePackage,
 } from "../data/websitePackages"
 import { bookPackageWithCheckout } from "../lib/razorpayCheckout"
-import { BookingModal, type BookingDetails } from "./BookingModal"
+import { BookingModal, type BookingDetails, type BookingPhase } from "./BookingModal"
 
 function PackageCard({
   pkg,
@@ -115,7 +115,7 @@ function PackageCard({
 export function PackagePricing() {
   const navigate = useNavigate()
   const [selected, setSelected] = useState<WebsitePackage | null>(null)
-  const [busy, setBusy] = useState(false)
+  const [phase, setPhase] = useState<BookingPhase>("form")
   const [error, setError] = useState<string | null>(null)
 
   const staticPackages = websitePackages.filter((pkg) => pkg.category === "static")
@@ -125,18 +125,24 @@ export function PackagePricing() {
   async function onSubmitBooking(details: BookingDetails) {
     if (!selected) return
     setError(null)
-    setBusy(true)
+    setPhase("paying")
     try {
-      await bookPackageWithCheckout(selected.id, details)
+      await bookPackageWithCheckout(selected.id, details, {
+        onPaymentCaptured: () => setPhase("confirming"),
+      })
+      const packageId = selected.id
       setSelected(null)
-      navigate(`/order-success?package=${encodeURIComponent(selected.id)}`)
+      setPhase("form")
+      navigate(`/order-success?package=${encodeURIComponent(packageId)}`)
     } catch (err) {
       const message = err instanceof Error ? err.message : "Payment failed"
-      if (!message.includes("closed before paying")) {
+      if (message.includes("closed before paying")) {
+        setPhase("form")
+        setError(null)
+      } else {
+        setPhase("form")
         setError(message)
       }
-    } finally {
-      setBusy(false)
     }
   }
 
@@ -275,10 +281,10 @@ export function PackagePricing() {
         <BookingModal
           pkg={selected}
           open
-          busy={busy}
+          phase={phase}
           error={error}
           onClose={() => {
-            if (!busy) {
+            if (phase === "form") {
               setSelected(null)
               setError(null)
             }
