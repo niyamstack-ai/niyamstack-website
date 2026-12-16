@@ -22,6 +22,11 @@ export function ProductsPage() {
         Website packages for local businesses, plus Propel for coaching institutes. People (staff /
         HR) ships as a live module inside Propel today.
       </p>
+      <p className="mt-4">
+        <Link to="/pricing" className="text-sm font-semibold text-brand hover:underline">
+          View product plans (Basic · Pro · Plus) →
+        </Link>
+      </p>
 
       <div className="mt-10 grid gap-5 lg:grid-cols-2">
         {live.map((product) => (

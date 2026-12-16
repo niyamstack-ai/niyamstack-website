@@ -8,7 +8,6 @@ const nav = [
   { to: "/services#pricing", label: "Packages", hash: "pricing" },
   { to: "/work", label: "Work" },
   { to: "/products", label: "Products" },
-  { to: "/pricing", label: "Product plans" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ] as const
@@ -40,7 +39,11 @@ export function Layout() {
       return location.pathname === "/services" && hash !== "pricing"
     }
     if (item.to === "/products") {
-      return location.pathname === "/products" || location.pathname.startsWith("/products/")
+      return (
+        location.pathname === "/products" ||
+        location.pathname.startsWith("/products/") ||
+        location.pathname === "/pricing"
+      )
     }
     return location.pathname === item.to
   }
